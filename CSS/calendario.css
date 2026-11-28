@@ -1,0 +1,247 @@
+
+/* ==========================================
+   CALENDARIO GLOBAL - CORRALES RESTAURANT
+========================================== */
+
+/* Contenedor del calendario */
+
+.flatpickr-calendar {
+    background: #FFFFFF;
+    border: 1px solid #E8E5DF;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px #00000020;
+    padding: 10px;
+    box-sizing: content-box;
+    font-family: inherit;
+    z-index: 99999 !important;
+}
+
+.flatpickr-calendar::before,
+.flatpickr-calendar::after {
+    display: none;
+}
+
+/* Encabezado */
+
+.flatpickr-months {
+    background: #FFFFFF;
+    padding: 10px 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #E8E5DF;
+}
+
+.flatpickr-months .flatpickr-month {
+    background: transparent;
+    color: #761B13;
+    height: 40px;
+}
+
+.flatpickr-current-month {
+    font-size: 16px;
+    font-weight: 600;
+    color: #761B13;
+    padding-top: 8px;
+}
+
+.flatpickr-current-month input.cur-year {
+    color: #761B13;
+    font-weight: 600;
+}
+
+.flatpickr-current-month .cur-month {
+    color: #761B13;
+}
+
+/* Flechas de navegación */
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    color: #761B13;
+    fill: #761B13;
+    top: 15px;
+    border-radius: 8px;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+    background: #F4EBDD;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+    fill: #761B13;
+}
+
+/* Días de la semana */
+
+.flatpickr-weekdays {
+    background: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+span.flatpickr-weekday {
+    background: transparent;
+    color: #777777;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Días del calendario */
+
+.flatpickr-day {
+    color: #333333;
+    border-radius: 50%;
+    font-size: 14px;
+    transition: all 0.15s ease;
+}
+
+.flatpickr-day:hover {
+    background: #F4EBDD;
+    border-color: #F4EBDD;
+    color: #761B13;
+}
+
+/* Fecha actual */
+
+.flatpickr-day.today {
+    border-color: #C5A059;
+    color: #761B13;
+    font-weight: 700;
+}
+
+.flatpickr-day.today:hover {
+    background: #C5A059;
+    border-color: #C5A059;
+    color: #FFFFFF;
+}
+
+/* Fecha seleccionada */
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    background: #761B13 !important;
+    border-color: #761B13 !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+/* Días de otros meses */
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: #B5B5B5;
+}
+
+.flatpickr-day.flatpickr-disabled {
+    color: #D0D0D0;
+    cursor: not-allowed;
+}
+
+/* Campo de fecha */
+
+.cr-fecha-contenedor {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.cr-fecha-input {
+    width: 100%;
+    min-height: 48px;
+    background: #FFFFFF !important;
+    border: 1px solid #E8E5DF !important;
+    border-radius: 10px !important;
+    padding: 13px 42px 13px 15px !important;
+    color: #333333;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.cr-fecha-input:hover,
+.cr-fecha-input:focus,
+.cr-fecha-input.active {
+    border-color: #C5A059 !important;
+    box-shadow: 0 0 0 3px #C5A05915;
+}
+
+.cr-fecha-icono {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #761B13;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+/* Botones inferiores */
+
+.cr-calendario-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5px 5px;
+    margin-top: 10px;
+    border-top: 1px solid #E8E5DF;
+}
+
+.cr-calendario-limpiar {
+    background: #FFFFFF;
+    color: #761B13;
+    border: 1px solid #E8E5DF;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cr-calendario-limpiar:hover {
+    background: #F4EBDD;
+    border-color: #C5A059;
+}
+
+.cr-calendario-hoy {
+    background: #761B13;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cr-calendario-hoy:hover {
+    background: #59140E;
+}
+
+/* Integración con filtros */
+
+.ped-filtros .cr-fecha-contenedor,
+.compra-filtros .cr-fecha-contenedor,
+.rec-filtros .cr-fecha-contenedor,
+.prov-filtros .cr-fecha-contenedor,
+.inv-filtros .cr-fecha-contenedor {
+    width: 190px;
+    flex: 0 1 190px;
+}
+
+@media (max-width: 600px) {
+
+    .ped-filtros .cr-fecha-contenedor,
+    .compra-filtros .cr-fecha-contenedor,
+    .rec-filtros .cr-fecha-contenedor,
+    .prov-filtros .cr-fecha-contenedor,
+    .inv-filtros .cr-fecha-contenedor {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+}

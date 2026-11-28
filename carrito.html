@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <title>Mi pedido | Corrales Restaurant</title>
+
+    <link rel="stylesheet" href="CSS/carrito.css">
+</head>
+
+<body>
+
+    <header>
+        <img src="image/corrales.jpeg" alt="Logo">
+        <strong>CORRALES RESTAURANT</strong>
+        <a href="catalogo.html">Menú</a>
+    </header>
+
+    <main class="carrito">
+
+        <h1>Mi pedido</h1>
+
+        <div class="layout">
+
+            <section class="panel">
+
+                <h2>Productos seleccionados</h2>
+
+                <div id="lineas"></div>
+
+                <a href="catalogo.html">
+                    ← Seguir explorando el menú
+                </a>
+
+            </section>
+
+            <aside class="panel">
+
+                <h2>Resumen</h2>
+
+                <div class="total">
+                    <span>Subtotal</span>
+                    <span id="subtotal"></span>
+                </div>
+
+                <p class="muted">
+                    El envío se calcula al confirmar.
+                </p>
+
+                <button id="continuar">
+                    Continuar pedido
+                </button>
+
+                <p id="error" class="error" role="alert"></p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Corrales Restaurant · DEMO académica
+    </footer>
+
+ <script src="JS/menu-datos.js"></script>
+<script src="JS/pedidos-datos.js"></script>
+<script src="JS/configuracion.js"></script>
+<script src="JS/cliente-datos.js"></script>
+<script src="JS/carrito.js"></script>
+
+
+</body>
+
+</html>

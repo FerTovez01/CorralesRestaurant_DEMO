@@ -1,0 +1,87 @@
+
+@import url("carrito.css");
+
+.modalidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.modalidades label {
+    flex: 1;
+    min-width: 120px;
+    border: 1px solid #D8CBB5;
+    padding: 20px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+    background: #FFFFFF;
+}
+
+.modalidades label:hover {
+    border-color: var(--dorado);
+    background: var(--crema);
+}
+
+.modalidades label:has(input:checked) {
+    background: #F0E5CE;
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 1px var(--dorado);
+}
+
+.modalidades input {
+    width: auto;
+    accent-color: #761B13;
+    margin-right: 6px;
+}
+
+.titulo-datos {
+    border-top: 1px solid var(--borde);
+    padding-top: 25px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#resumen p {
+    border-bottom: 1px solid var(--borde);
+    padding: 12px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.total-final {
+    border-top: 2px solid var(--dorado);
+    padding-top: 20px;
+    font-size: 25px;
+}
+
+#domicilio {
+    background: var(--crema);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+#enviar {
+    padding: 16px;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+
+    .modalidades {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .modalidades label {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+}

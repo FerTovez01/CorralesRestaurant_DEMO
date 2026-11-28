@@ -1,0 +1,401 @@
+
+/* =====================================
+   MERMAS - COCINA
+   CORRALES RESTAURANT
+===================================== */
+
+.cm-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.cm-encabezado h1 {
+    color: var(--vino);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.cm-encabezado p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* INDICADORES */
+
+.cm-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.cm-tarjeta {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.cm-tarjeta i {
+    color: var(--dorado);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.cm-tarjeta p {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.cm-tarjeta h2 {
+    color: var(--vino);
+    font-size: 27px;
+}
+
+/* PANEL */
+
+.cm-panel {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.cm-panel h3 {
+    color: var(--vino);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.cm-descripcion {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FILTROS */
+
+.cm-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.cm-buscador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 1px solid #DDD;
+    border-radius: 9px;
+}
+
+.cm-buscador i {
+    color: var(--vino);
+}
+
+.cm-buscador input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.cm-filtros select,
+.cm-filtros input[type="date"] {
+    padding: 12px;
+    border: 1px solid #DDD;
+    border-radius: 9px;
+    background: white;
+}
+
+.cm-filtros .cr-selector {
+    width: auto;
+    min-width: 160px;
+}
+
+/* BOTONES */
+
+.cm-boton,
+.cm-secundario {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cm-boton {
+    background: var(--vino);
+    color: white;
+    border: none;
+}
+
+.cm-boton:hover {
+    background: #59140E;
+}
+
+.cm-secundario {
+    background: white;
+    color: var(--vino);
+    border: 1px solid var(--vino);
+}
+
+.cm-secundario:hover {
+    background: var(--crema);
+}
+
+.cm-boton:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* TABLA */
+
+.cm-codigo {
+    color: var(--vino);
+    font-weight: 700;
+}
+
+.cm-motivo {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #FFF2D6;
+    color: #946200;
+    font-size: 11px;
+}
+
+.cm-vacio {
+    text-align: center;
+    padding: 35px 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.cm-vacio i {
+    display: block;
+    color: var(--dorado);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+/* MODAL */
+
+.cm-modal {
+    width: 700px;
+    max-width: 95vw;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: white;
+    overflow-y: auto;
+    box-shadow: 0 15px 60px #0004;
+}
+
+.cm-modal::backdrop {
+    background: rgba(0, 0, 0, .60);
+    backdrop-filter: blur(3px);
+}
+
+.cm-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 25px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.cm-modal-header h2 {
+    color: var(--vino);
+    font-size: 21px;
+}
+
+.cm-cerrar {
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.cm-modal-body {
+    padding: 25px;
+}
+
+.cm-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 25px;
+    border-top: 1px solid var(--borde);
+}
+
+/* FORMULARIO */
+
+.cm-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.cm-campo label {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cm-campo input,
+.cm-campo select,
+.cm-campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #DDD;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.cm-campo input:focus,
+.cm-campo textarea:focus {
+    border-color: var(--dorado);
+}
+
+.cm-campo input[readonly] {
+    background: #F4F4F4;
+    color: #777;
+}
+
+.cm-campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.cm-dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* EXISTENCIAS */
+
+.cm-existencias {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    background: var(--crema);
+    padding: 17px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.cm-existencias small {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.cm-existencias strong {
+    color: var(--vino);
+    font-size: 20px;
+}
+
+/* AVISOS */
+
+.cm-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--crema);
+    border-left: 4px solid var(--dorado);
+    padding: 15px;
+    border-radius: 8px;
+    color: #77613C;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.cm-aviso i {
+    color: var(--vino);
+    font-size: 18px;
+}
+
+.cm-error {
+    display: none;
+    background: #FCE8E6;
+    color: #A12622;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.cm-error.visible {
+    display: block;
+}
+
+/* DETALLE */
+
+.cm-detalle {
+    padding: 15px;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.cm-detalle small {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.cm-detalle strong {
+    color: #333;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .cm-indicadores,
+    .cm-dos-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .cm-encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cm-filtros .cr-selector {
+        width: 100%;
+    }
+
+    .cm-panel,
+    .cm-modal-body {
+        padding: 16px;
+    }
+
+}

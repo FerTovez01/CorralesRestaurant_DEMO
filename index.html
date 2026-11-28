@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrales Restaurant | Inicio de sesión</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <main class="login-container">
+
+        <section class="panel-logo">
+            <img src="image/corrales.jpeg" alt="Corrales Restaurant">
+            <h2>Sistema de Gestión Integral</h2>
+            <p>Administración y operación del restaurante</p>
+        </section>
+
+        <section class="panel-login">
+
+            <div class="formulario">
+
+                <span class="subtitulo">CORRALES RESTAURANT</span>
+                <h1>Bienvenido</h1>
+                <p class="descripcion">
+                    Ingresa tus credenciales para continuar.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo"
+                           placeholder="usuario@correo.com" required>
+
+                    <label for="password">Contraseña</label>
+                    <div class="campo-password">
+                        <input type="password" id="password"
+                               placeholder="Ingresa tu contraseña" required>
+                        <button type="button" id="verPassword">
+                            Mostrar
+                        </button>
+                    </div>
+
+                   
+<label for="btnPerfil">Perfil de acceso</label>
+
+<div class="selector-perfil">
+
+    <input type="hidden" id="rol" value="">
+
+    <button type="button"
+            class="perfil-boton"
+            id="btnPerfil"
+            aria-expanded="false"
+            aria-controls="opcionesPerfil">
+
+        <i class="fa-solid fa-user" id="iconoPerfil"></i>
+
+        <span id="textoPerfil">
+            Selecciona tu perfil
+        </span>
+
+        <i class="fa-solid fa-chevron-down flecha-perfil"></i>
+
+    </button>
+
+    <div class="perfil-opciones" id="opcionesPerfil">
+
+        <!-- ADMINISTRADOR -->
+
+        <button type="button"
+                class="perfil-opcion"
+                data-rol="administrador"
+                data-icono="fa-user-shield"
+                data-nombre="Administrador">
+
+            <div class="perfil-icono">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="perfil-texto">
+                <strong>Administrador</strong>
+                <small>Gestión y control del restaurante</small>
+            </div>
+
+        </button>
+
+        <!-- CAJERO -->
+
+        <button type="button"
+                class="perfil-opcion"
+                data-rol="cajero"
+                data-icono="fa-cash-register"
+                data-nombre="Cajero">
+
+            <div class="perfil-icono">
+                <i class="fa-solid fa-cash-register"></i>
+            </div>
+
+            <div class="perfil-texto">
+                <strong>Cajero</strong>
+                <small>Pedidos y atención al cliente</small>
+            </div>
+
+        </button>
+
+        <!-- PERSONAL DE COCINA -->
+
+        <button type="button"
+                class="perfil-opcion"
+                data-rol="cocina"
+                data-icono="fa-utensils"
+                data-nombre="Personal de cocina">
+
+            <div class="perfil-icono">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="perfil-texto">
+                <strong>Personal de cocina</strong>
+                <small>Preparación y control de pedidos</small>
+            </div>
+
+        </button>
+
+    </div>
+
+</div>
+
+<button type="submit" class="btn-principal">
+    Iniciar sesión
+</button>
+
+
+                </form>
+
+<div class="acceso-asistencia">
+
+    <div class="asistencia-separador">
+
+        <span></span>
+
+        <small>ACCESO DEL PERSONAL</small>
+
+        <span></span>
+
+    </div>
+
+    <a href="empleado.html"
+        class="boton-acceso-asistencia">
+
+        <i class="fa-solid fa-fingerprint"></i>
+
+        Registrar asistencia
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+</div>
+
+                <div class="separador">
+                    <span>Otros accesos</span>
+                </div>
+
+                <a href="empleado.html" class="btn-secundario">
+                    Registrar asistencia con PIN
+                </a>
+
+                <a href="catalogo.html" class="btn-secundario">
+                    Ver menú del restaurante
+                </a>
+
+                <footer>© 2026 Corrales Restaurant</footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="JS/sistema.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

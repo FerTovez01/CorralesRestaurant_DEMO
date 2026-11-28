@@ -1,0 +1,828 @@
+
+/* =====================================
+   PANEL DE COCINA
+   CORRALES RESTAURANT
+===================================== */
+
+:root {
+
+    --negro: #000000;
+    --dorado: #C5A059;
+    --vino: #761B13;
+    --crema: #F8F5ED;
+    --blanco: #FFFFFF;
+    --gris: #777777;
+    --borde: #E8E5DF;
+
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* LOGOTIPO */
+
+.cocina-logo {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0 25px;
+
+}
+
+.cocina-logo img {
+
+    width: 155px;
+    max-width: 100%;
+    object-fit: contain;
+
+}
+
+.cocina-logo span {
+
+    color: var(--dorado);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+
+}
+
+/* MENÚ LATERAL */
+
+.cocina-menu {
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+
+}
+
+.cocina-menu .menu-titulo {
+
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 22px 12px 8px;
+
+}
+
+.sidebar .menu-item {
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+
+}
+
+.sidebar .menu-item i {
+
+    color: var(--dorado);
+    width: 23px;
+    font-size: 17px;
+    text-align: center;
+
+}
+
+.sidebar .menu-item:hover {
+
+    background: #242424;
+
+}
+
+.sidebar .menu-item.activo {
+
+    background: var(--vino);
+    color: white;
+
+}
+
+.cocina-salir {
+
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+
+}
+
+/* MENÚ CONTRAÍDO */
+
+.sidebar.oculto {
+
+    width: 80px !important;
+    transform: none !important;
+    padding: 15px 10px !important;
+
+}
+
+.contenido.expandido {
+
+    margin-left: 80px !important;
+    width: calc(100% - 80px) !important;
+
+}
+
+.sidebar.oculto .cocina-logo img {
+
+    width: 50px;
+
+}
+
+.sidebar.oculto .cocina-logo span,
+.sidebar.oculto .menu-item span,
+.sidebar.oculto .menu-titulo {
+
+    display: none !important;
+
+}
+
+.sidebar.oculto .menu-item {
+
+    justify-content: center;
+    padding: 15px 0;
+
+}
+
+.sidebar.oculto .menu-item i {
+
+    font-size: 21px;
+
+}
+
+/* ENCABEZADO */
+
+.cocina-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+}
+
+.cocina-header-izquierda,
+.cocina-header-derecha {
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+
+.cocina-header h2 {
+
+    color: var(--vino);
+    font-size: 19px;
+
+}
+
+.cocina-header #fechaActual {
+
+    color: var(--gris);
+    font-size: 12px;
+
+}
+
+.cocina-icono-boton {
+
+    position: relative;
+    background: transparent;
+    color: var(--vino);
+    border: none;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 10px;
+
+}
+
+.cocina-perfil {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.cocina-avatar {
+
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F4EBDD;
+    color: var(--vino);
+
+}
+
+.cocina-perfil strong {
+
+    display: block;
+    font-size: 12px;
+    color: #333;
+
+}
+
+.cocina-perfil small {
+
+    display: block;
+    font-size: 11px;
+    color: var(--gris);
+    margin-top: 5px;
+
+}
+
+/* BIENVENIDA */
+
+.cocina-bienvenida {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(
+        115deg,
+        #761B13,
+        #48100C
+    );
+    color: white;
+    border-radius: 15px;
+    padding: 35px;
+    margin-bottom: 25px;
+    overflow: hidden;
+
+}
+
+.cocina-bienvenida span {
+
+    color: #E6CFA4;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+}
+
+.cocina-bienvenida h1 {
+
+    font-size: 30px;
+    margin: 15px 0;
+
+}
+
+.cocina-bienvenida p {
+
+    color: #F0DEDB;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 550px;
+
+}
+
+.cocina-bienvenida-icono {
+
+    color: #C5A059;
+    font-size: 100px;
+    opacity: .65;
+    margin: 0 25px;
+
+}
+
+.cocina-turno {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #FFFFFF15;
+    border-radius: 8px;
+    margin-top: 20px;
+
+}
+
+.cocina-turno i {
+
+    color: var(--dorado);
+
+}
+
+.cocina-turno span {
+
+    letter-spacing: 0;
+
+}
+
+/* INDICADORES */
+
+.cocina-indicadores {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+
+}
+
+.cocina-tarjeta {
+
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+
+}
+
+.cocina-tarjeta-icono {
+
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #F4EBDD;
+    color: var(--vino);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+
+}
+
+.cocina-tarjeta p {
+
+    font-size: 13px;
+    color: var(--gris);
+    margin-bottom: 10px;
+
+}
+
+.cocina-tarjeta h2 {
+
+    color: var(--vino);
+    font-size: 30px;
+
+}
+
+.cocina-tarjeta small {
+
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-top: 10px;
+
+}
+
+.cocina-icono-amarillo {
+
+    background: #FFF2D6;
+    color: #946200;
+
+}
+
+.cocina-icono-verde {
+
+    background: #E1F2E5;
+    color: #28743A;
+
+}
+
+/* PANELES */
+
+.cocina-panel {
+
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+
+}
+
+.cocina-panel h3 {
+
+    color: var(--vino);
+    font-size: 17px;
+    margin-bottom: 15px;
+
+}
+
+.cocina-descripcion {
+
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.cocina-panel-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+
+}
+
+.cocina-panel-header h3 {
+
+    margin: 0;
+
+}
+
+.cocina-enlace {
+
+    background: transparent;
+    border: none;
+    color: var(--vino);
+    cursor: pointer;
+    font-size: 12px;
+
+}
+
+/* ACCESOS RÁPIDOS */
+
+.cocina-accesos {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+
+}
+
+.cocina-acceso {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+
+}
+
+.cocina-acceso:hover {
+
+    background: var(--crema);
+    border-color: var(--dorado);
+    transform: translateY(-3px);
+
+}
+
+.cocina-acceso i {
+
+    color: var(--vino);
+    font-size: 27px;
+
+}
+
+.cocina-acceso strong {
+
+    color: var(--vino);
+    font-size: 13px;
+
+}
+
+.cocina-acceso small {
+
+    color: var(--gris);
+    font-size: 11px;
+    text-align: center;
+
+}
+
+/* DISTRIBUCIÓN */
+
+.cocina-distribucion {
+
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+
+}
+
+/* PEDIDOS PENDIENTES */
+
+.cocina-pedido {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--borde);
+
+}
+
+.cocina-pedido:last-child {
+
+    border-bottom: none;
+
+}
+
+.cocina-pedido-info {
+
+    flex: 1;
+
+}
+
+.cocina-pedido-info strong {
+
+    color: var(--vino);
+    font-size: 13px;
+
+}
+
+.cocina-pedido-info small {
+
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-top: 7px;
+
+}
+
+.cocina-estado {
+
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+
+}
+
+.cocina-confirmado {
+
+    background: #FFF2D6;
+    color: #946200;
+
+}
+
+.cocina-preparacion {
+
+    background: #E4EDF7;
+    color: #285C91;
+
+}
+
+.cocina-listo {
+
+    background: #E1F2E5;
+    color: #28743A;
+
+}
+
+/* PANTALLA KDS */
+
+.cocina-kds {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #222;
+    color: white;
+    border-radius: 12px;
+    padding: 30px 20px;
+    gap: 16px;
+
+}
+
+.cocina-kds > i {
+
+    color: var(--dorado);
+    font-size: 48px;
+
+}
+
+.cocina-kds h2 {
+
+    color: white;
+    font-size: 19px;
+
+}
+
+.cocina-kds p {
+
+    color: #BBB;
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+.cocina-boton-dorado {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--dorado);
+    color: #111;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+}
+
+.cocina-boton-dorado:hover {
+
+    background: #D7B775;
+
+}
+
+/* NOTIFICACIONES */
+
+.cocina-notificaciones {
+
+    position: relative;
+
+}
+
+.cocina-contador {
+
+    position: absolute;
+    top: 1px;
+    right: 0;
+    background: var(--vino);
+    color: white;
+    border-radius: 20px;
+    padding: 3px 6px;
+    font-size: 10px;
+
+}
+
+.cocina-panel-notificaciones {
+
+    position: absolute;
+    right: 0;
+    top: 50px;
+    width: 340px;
+    max-width: 85vw;
+    max-height: 400px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #0002;
+    padding: 20px;
+    z-index: 1000;
+
+}
+
+.cocina-panel-notificaciones h3 {
+
+    color: var(--vino);
+    font-size: 15px;
+    margin-bottom: 15px;
+
+}
+
+.cocina-notificacion {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borde);
+
+}
+
+.cocina-notificacion i {
+
+    color: var(--dorado);
+    margin-top: 3px;
+
+}
+
+.cocina-notificacion strong {
+
+    color: var(--vino);
+    font-size: 12px;
+
+}
+
+.cocina-notificacion p {
+
+    color: #777;
+    font-size: 11px;
+    margin-top: 6px;
+
+}
+
+/* ESTADOS VACÍOS */
+
+.cocina-vacio {
+
+    text-align: center;
+    color: #888;
+    padding: 30px 15px;
+    font-size: 13px;
+
+}
+
+.cocina-vacio i {
+
+    display: block;
+    color: var(--dorado);
+    font-size: 30px;
+    margin-bottom: 15px;
+
+}
+
+.cocina-boton {
+
+    background: var(--vino);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 13px;
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .cocina-indicadores,
+    .cocina-accesos {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .cocina-distribucion {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .cocina-header #fechaActual,
+    .cocina-perfil > div:last-child,
+    .cocina-bienvenida-icono {
+
+        display: none;
+
+    }
+
+    .cocina-header-derecha {
+
+        gap: 5px;
+
+    }
+
+    .cocina-bienvenida {
+
+        padding: 22px;
+
+    }
+
+    .cocina-bienvenida h1 {
+
+        font-size: 24px;
+
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .cocina-indicadores,
+    .cocina-accesos {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .cocina-panel {
+
+        padding: 15px;
+
+    }
+
+}

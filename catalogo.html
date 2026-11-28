@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Menú Digital | Corrales Restaurant</title>
+
+    <link rel="icon" href="image/corrales.jpeg" type="image/x-icon">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="CSS/catalogo.css">
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="cat-header">
+
+        <div class="cat-header-contenido">
+
+            <a href="catalogo.html" class="cat-marca">
+
+                <img src="image/corrales.jpeg"
+                    alt="Corrales Restaurant">
+
+                <div>
+
+                    <h1>CORRALES RESTAURANT</h1>
+
+                    <p>MENÚ DIGITAL</p>
+
+                </div>
+
+            </a>
+
+            <nav class="cat-nav">
+
+                <a href="#inicio">Inicio</a>
+
+                <a href="#menu">Menú</a>
+
+                <a href="#contacto">Contacto</a>
+
+            </nav>
+
+            <a href="carrito.html" class="cat-carrito">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span>Mi pedido</span>
+
+                <strong id="catCantidadCarrito">0</strong>
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- PORTADA -->
+
+    <section class="cat-hero" id="inicio">
+
+        <div class="cat-hero-contenido">
+
+            <span class="cat-etiqueta">
+
+                HECHO CON AMOR
+
+            </span>
+
+            <h2>
+
+                Sabor que te<br>
+
+                <span>hace volver.</span>
+
+            </h2>
+
+            <p>
+
+                Disfruta tus platillos favoritos
+                y vive la experiencia de
+                Corrales Restaurant.
+
+            </p>
+
+            <a href="#menu" class="cat-boton-dorado">
+
+                Explorar menú
+
+                <i class="fa-solid fa-arrow-down"></i>
+
+            </a>
+
+            <div class="cat-ubicacion">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Plaza Corrales, La Paz, Honduras
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MODALIDADES -->
+
+    <section class="cat-servicios">
+
+        <div class="cat-servicio">
+
+            <i class="fa-solid fa-utensils"></i>
+
+            <div>
+
+                <h3>En el restaurante</h3>
+
+                <p>Disfruta en nuestras instalaciones.</p>
+
+            </div>
+
+        </div>
+
+        <div class="cat-servicio">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <div>
+
+                <h3>Para recoger</h3>
+
+                <p>Realiza tu pedido con anticipación.</p>
+
+            </div>
+
+        </div>
+
+        <div class="cat-servicio">
+
+            <i class="fa-solid fa-motorcycle"></i>
+
+            <div>
+
+                <h3>A domicilio</h3>
+
+                <p>Disfruta desde la comodidad de tu hogar.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CATÁLOGO -->
+
+    <main class="cat-contenido" id="menu">
+
+        <div class="cat-encabezado">
+
+            <div>
+
+                <span class="cat-etiqueta">
+
+                    NUESTRA ESPECIALIDAD
+
+                </span>
+
+                <h2>Nuestro menú</h2>
+
+                <p>
+
+                    Encuentra tus platillos favoritos.
+
+                </p>
+
+            </div>
+
+            <span id="catEstadoRestaurante"
+                class="cat-estado-restaurante">
+
+                Modo DEMO
+
+            </span>
+
+        </div>
+
+        <div id="catAviso"
+            class="cat-aviso" hidden>
+        </div>
+
+        <!-- BUSCADOR -->
+
+        <div class="cat-buscador">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="search"
+                id="catBuscar"
+                placeholder="¿Qué se te antoja hoy?"
+                aria-label="Buscar platillos">
+
+        </div>
+
+        <!-- CATEGORÍAS -->
+
+        <div class="cat-categorias"
+            id="catCategorias">
+        </div>
+
+        <div class="cat-resultados">
+
+            <span id="catResultados">
+
+                0 productos
+
+            </span>
+
+        </div>
+
+        <!-- PRODUCTOS -->
+
+        <section class="cat-productos"
+            id="catProductos">
+        </section>
+
+    </main>
+
+    <!-- MENÚ ORIGINAL -->
+
+    <section class="cat-menu-original">
+
+        <div>
+
+            <span class="cat-etiqueta">
+
+                CORRALES RESTAURANT
+
+            </span>
+
+            <h2>Conoce nuestro menú</h2>
+
+            <p>
+
+                Consulta también nuestra carta original.
+
+            </p>
+
+        </div>
+
+        <button class="cat-boton-dorado"
+            onclick="verMenuOriginal()">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            Ver carta original
+
+        </button>
+
+    </section>
+
+    <!-- DETALLE DEL PRODUCTO -->
+
+    <dialog id="catModalProducto"
+        class="cat-modal">
+
+        <div id="catDetalleProducto"></div>
+
+    </dialog>
+
+    <!-- CARTA ORIGINAL -->
+
+    <dialog id="catModalMenu"
+        class="cat-modal-menu">
+
+        <button class="cat-cerrar"
+            onclick="document.getElementById('catModalMenu').close()">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <img src="image/platos/menu.jpeg"
+            alt="Menú original de Corrales Restaurant">
+
+    </dialog>
+
+    <!-- CARRITO FLOTANTE -->
+
+    <a href="carrito.html"
+        id="catCarritoFlotante"
+        class="cat-carrito-flotante"
+        hidden>
+
+        <i class="fa-solid fa-bag-shopping"></i>
+
+        <div>
+
+            <strong id="catFlotanteCantidad">
+
+                0 productos
+
+            </strong>
+
+            <small>Ver mi pedido</small>
+
+        </div>
+
+        <strong id="catFlotanteTotal">
+
+            L 0.00
+
+        </strong>
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="cat-footer" id="contacto">
+
+        <div class="cat-footer-contenido">
+
+            <div class="cat-footer-marca">
+
+                <img src="image/corrales.jpeg"
+                    alt="Corrales Restaurant">
+
+                <h3>CORRALES RESTAURANT</h3>
+
+                <p>Sabor que te hace volver.</p>
+
+            </div>
+
+            <div>
+
+                <h3>Contáctanos</h3>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    3281-0828
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    2774-2598
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Visítanos</h3>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Calle Los Pinos, Plaza Corrales
+
+                </p>
+
+                <p>La Paz, La Paz, Honduras</p>
+
+            </div>
+
+        </div>
+
+        <div class="cat-footer-final">
+
+            <span>
+
+                © 2026 Corrales Restaurant.
+
+            </span>
+
+            <span>
+
+                Sistema de información · DEMO
+
+            </span>
+
+            <a href="index.html">
+
+                Acceso del personal
+
+            </a>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="JS/menu-datos.js"></script>
+
+    <script src="JS/configuracion.js"></script>
+
+    <script src="JS/catalogo.js"></script>
+
+</body>
+
+</html>

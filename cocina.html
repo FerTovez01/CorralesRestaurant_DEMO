@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Cocina | Corrales Restaurant</title>
+
+    <link rel="icon" href="image/corrales.jpeg" type="image/jpeg">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="CSS/administrador.css">
+    <link rel="stylesheet" href="CSS/cocina.css">
+    <link rel="stylesheet" href="CSS/cocina-pedidos.css">
+    <link rel="stylesheet" href="CSS/selectores.css">
+<link rel="stylesheet" href="CSS/cocina-mermas.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+<link rel="stylesheet" href="CSS/cocina-conteos.css">
+    <link rel="stylesheet" href="CSS/calendario.css">
+
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="cocina-logo">
+
+            <img src="image/corrales.jpeg"
+                alt="Corrales Restaurant">
+
+            <span>COCINA</span>
+
+        </div>
+
+        <nav class="cocina-menu">
+
+            <p class="menu-titulo">GENERAL</p>
+
+            <button class="menu-item activo"
+                data-modulo="inicio">
+
+                <i class="fa-solid fa-house"></i>
+                <span>Inicio</span>
+
+            </button>
+
+            <p class="menu-titulo">OPERACIONES</p>
+
+            <button class="menu-item"
+                data-modulo="pedidos">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Pedidos</span>
+
+            </button>
+
+            <button class="menu-item"
+                data-modulo="mermas">
+
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Mermas</span>
+
+            </button>
+
+            <button class="menu-item"
+                data-modulo="conteos">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Conteos</span>
+
+            </button>
+
+            <p class="menu-titulo">PREPARACIÓN</p>
+
+           <a href="kds.html"
+   target="_blank"
+   rel="noopener"
+   class="menu-item">
+
+    <i class="fa-solid fa-desktop"></i>
+    <span>Pantalla KDS</span>
+
+</a>
+
+        </nav>
+
+        <div class="cocina-salir">
+
+            <a href="index.html" class="menu-item">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Cerrar sesión</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="contenido" id="contenido">
+
+        <!-- ENCABEZADO -->
+
+        <header class="header cocina-header">
+
+            <div class="cocina-header-izquierda">
+
+                <button id="toggleSidebar"
+                    class="cocina-icono-boton"
+                    aria-label="Contraer menú">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <h2 id="tituloPagina">
+                    Panel de Cocina
+                </h2>
+
+            </div>
+
+            <div class="cocina-header-derecha">
+
+                <span id="fechaActual"></span>
+
+                <div class="cocina-notificaciones">
+
+                    <button id="btnNotificacionesCocina"
+                        class="cocina-icono-boton"
+                        aria-label="Notificaciones">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span id="contadorNotificacionesCocina"
+                            class="cocina-contador"
+                            hidden>
+                            0
+                        </span>
+
+                    </button>
+
+                    <div id="panelNotificacionesCocina"
+                        class="cocina-panel-notificaciones"
+                        hidden>
+
+                        <h3>Notificaciones de Cocina</h3>
+
+                        <div id="listaNotificacionesCocina">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="cocina-perfil">
+
+                    <div class="cocina-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Personal de Cocina</strong>
+
+                        <small>Operaciones</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- INICIO -->
+
+        <section id="inicio" class="modulo visible">
+
+            <div class="cocina-bienvenida">
+
+                <div>
+
+                    <span>CORRALES RESTAURANT</span>
+
+                    <h1>Bienvenido a Cocina</h1>
+
+                    <p>
+                        Gestiona la preparación de pedidos,
+                        el control de insumos y los cambios
+                        de turno.
+                    </p>
+
+                    <div class="cocina-turno">
+
+                        <i class="fa-regular fa-clock"></i>
+
+                        <span id="turnoActualCocina">
+                            Jornada de trabajo
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <i class="fa-solid fa-kitchen-set
+                    cocina-bienvenida-icono"></i>
+
+            </div>
+
+            <!-- INDICADORES -->
+
+            <div class="cocina-indicadores"
+                id="indicadoresCocina">
+            </div>
+
+            <!-- ACCESOS RÁPIDOS -->
+
+            <article class="cocina-panel">
+
+                <h3>Accesos rápidos</h3>
+
+                <p class="cocina-descripcion">
+
+                    Herramientas para las operaciones
+                    diarias de Cocina.
+
+                </p>
+
+                <div class="cocina-accesos">
+
+                    <button class="cocina-acceso"
+                        onclick="mostrarModuloCocina('pedidos')">
+
+                        <i class="fa-solid fa-clipboard-list"></i>
+
+                        <strong>Ver pedidos</strong>
+
+                        <small>Preparación de alimentos</small>
+
+                    </button>
+
+                    <button class="cocina-acceso"
+                        onclick="mostrarModuloCocina('mermas')">
+
+                        <i class="fa-solid fa-trash-can"></i>
+
+                        <strong>Registrar merma</strong>
+
+                        <small>Control de desperdicios</small>
+
+                    </button>
+
+                    <button class="cocina-acceso"
+                        onclick="mostrarModuloCocina('conteos')">
+
+                        <i class="fa-solid fa-boxes-stacked"></i>
+
+                        <strong>Conteo de turno</strong>
+
+                        <small>Verificación de existencias</small>
+
+                    </button>
+
+                    <a class="cocina-acceso"
+                        href="kds.html"
+                        target="_blank"
+                        rel="noopener">
+
+                        <i class="fa-solid fa-desktop"></i>
+
+                        <strong>Abrir KDS</strong>
+
+                        <small>Pantalla de preparación</small>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <div class="cocina-distribucion">
+
+                <!-- PEDIDOS PENDIENTES -->
+
+                <article class="cocina-panel">
+
+                    <div class="cocina-panel-header">
+
+                        <h3>Pedidos pendientes</h3>
+
+                        <button class="cocina-enlace"
+                            onclick="mostrarModuloCocina('pedidos')">
+
+                            Ver todos
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div id="pedidosPendientesCocina">
+                    </div>
+
+                </article>
+
+                <!-- KDS -->
+
+                <article class="cocina-panel">
+
+                    <h3>Pantalla de preparación</h3>
+
+                    <div class="cocina-kds">
+
+                        <i class="fa-solid fa-desktop"></i>
+
+                        <h2>Kitchen Display System</h2>
+
+                        <p>
+
+                            Visualiza las órdenes de
+                            preparación en una pantalla
+                            independiente.
+
+                        </p>
+
+                        <a href="kds.html"
+                            target="_blank"
+                            rel="noopener"
+                            class="cocina-boton-dorado">
+
+                            <i class="fa-solid fa-expand"></i>
+
+                            Abrir pantalla KDS
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- PEDIDOS FINALIZADOS -->
+
+            <article class="cocina-panel">
+
+                <h3>Pedidos preparados recientemente</h3>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Pedido</th>
+                                <th>Modalidad</th>
+                                <th>Platillos</th>
+                                <th>Hora de finalización</th>
+                                <th>Estado</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaRecientesCocina">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- MÓDULOS DINÁMICOS -->
+
+        <section id="moduloDinamico"
+            class="modulo">
+        </section>
+
+    </main>
+
+    <!-- LIBRERÍAS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- DATOS COMPARTIDOS -->
+
+    <script src="JS/pedidos-datos.js"></script>
+    <script src="JS/cocina-pedidos.js"></script>
+
+    <!-- PANEL DE COCINA -->
+
+    <script src="JS/cocina.js"></script>
+    <script src="JS/cocina-mermas.js"></script>
+    <script src="JS/cocina-conteos.js"></script>
+
+    <!-- COMPONENTES PERSONALIZADOS -->
+
+    <script src="JS/selectores.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js"></script>
+
+    <script src="JS/calendario.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,564 @@
+
+/* =====================================
+   CONFIGURACIÓN DEL SISTEMA
+   CORRALES RESTAURANT
+===================================== */
+
+.conf-encabezado {
+    margin-bottom: 25px;
+}
+
+.conf-encabezado h1 {
+    color: var(--vino);
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.conf-encabezado p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.conf-layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.conf-menu {
+    background: white;
+    border: 1px solid #E8E5DF;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.conf-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 13px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #555;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.conf-menu-item i:first-child {
+    width: 20px;
+    text-align: center;
+    color: var(--vino);
+    font-size: 16px;
+}
+
+.conf-menu-item i:last-child {
+    margin-left: auto;
+    font-size: 11px;
+}
+
+.conf-menu-item:hover {
+    background: #F8F5ED;
+}
+
+.conf-menu-item.activo {
+    background: var(--vino);
+    color: white;
+}
+
+.conf-menu-item.activo i {
+    color: white;
+}
+
+/* PANEL PRINCIPAL */
+
+.conf-panel {
+    background: white;
+    border: 1px solid #E8E5DF;
+    border-radius: 12px;
+    padding: 28px;
+    min-width: 0;
+}
+
+.conf-panel h2 {
+    color: var(--vino);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.conf-descripcion {
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.conf-seccion {
+    border-bottom: 1px solid #E8E5DF;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+}
+
+.conf-seccion h3 {
+    color: var(--vino);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* IDENTIDAD COMERCIAL */
+
+.conf-identidad {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+    background: #F8F5ED;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.conf-logo {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    background: black;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.conf-identidad h3 {
+    color: var(--vino);
+    margin-bottom: 8px;
+}
+
+.conf-identidad p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FORMULARIOS */
+
+.conf-dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.conf-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.conf-campo label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.conf-campo input,
+.conf-campo textarea,
+.conf-campo select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DDD;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.conf-campo input:focus,
+.conf-campo textarea:focus {
+    outline: none;
+    border-color: var(--dorado);
+}
+
+.conf-campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.conf-campo input[readonly] {
+    background: #F5F5F5;
+    color: #777;
+}
+
+/* INTERRUPTORES */
+
+.conf-opcion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #E8E5DF;
+}
+
+.conf-opcion:last-child {
+    border-bottom: none;
+}
+
+.conf-opcion h4 {
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.conf-opcion p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.conf-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.conf-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.conf-switch span {
+    position: absolute;
+    inset: 0;
+    background: #D5D5D5;
+    border-radius: 30px;
+    transition: .2s;
+}
+
+.conf-switch span::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: .2s;
+}
+
+.conf-switch input:checked + span {
+    background: var(--vino);
+}
+
+.conf-switch input:checked + span::before {
+    transform: translateX(20px);
+}
+
+.conf-switch input:focus-visible + span {
+    outline: 2px solid var(--dorado);
+    outline-offset: 3px;
+}
+
+/* HORARIOS */
+
+.conf-horario {
+    display: grid;
+    grid-template-columns: 50px 1fr 125px 20px 125px;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E8E5DF;
+}
+
+.conf-horario strong {
+    font-size: 13px;
+    color: #444;
+}
+
+.conf-horario input[type="time"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #DDD;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.conf-horario input:disabled {
+    background: #F0F0F0;
+    color: #AAA;
+}
+
+/* BOTONES */
+
+.conf-boton {
+    background: var(--vino);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 19px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.conf-boton:hover {
+    background: #59140E;
+}
+
+.conf-boton-secundario {
+    background: white;
+    color: var(--vino);
+    border: 1px solid var(--vino);
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.conf-accion {
+    background: #F8F5ED;
+    color: var(--vino);
+    border: none;
+    padding: 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.conf-accion:hover {
+    background: var(--vino);
+    color: white;
+}
+
+.conf-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid #E8E5DF;
+    padding-top: 22px;
+    margin-top: 25px;
+}
+
+.conf-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* ESTADOS */
+
+.conf-estado {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.conf-activo {
+    background: #E7F3E9;
+    color: #28743A;
+}
+
+.conf-inactivo {
+    background: #EEE;
+    color: #777;
+}
+
+/* RESPALDOS */
+
+.conf-respaldo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #E8E5DF;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.conf-respaldo-icono {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F4EBDD;
+    color: var(--vino);
+    border-radius: 10px;
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.conf-respaldo-info {
+    flex: 1;
+}
+
+.conf-respaldo-info h4 {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.conf-respaldo-info p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.conf-peligro {
+    border-color: #E6C2BE;
+}
+
+.conf-boton-peligro {
+    background: #A42620;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+/* AVISOS */
+
+.conf-aviso {
+    background: #F8F5ED;
+    border-left: 4px solid var(--dorado);
+    border-radius: 6px;
+    padding: 15px;
+    color: #665532;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 18px 0;
+}
+
+.conf-error {
+    display: none;
+    background: #FCE8E6;
+    color: #A42620;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.conf-error.visible {
+    display: block;
+}
+
+/* MODALES */
+
+.conf-modal {
+    width: 600px;
+    max-width: 95vw;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 15px;
+    overflow-y: auto;
+    box-shadow: 0 15px 60px #0004;
+}
+
+.conf-modal::backdrop {
+    background: rgba(0, 0, 0, .60);
+    backdrop-filter: blur(3px);
+}
+
+.conf-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 25px;
+    border-bottom: 1px solid #E8E5DF;
+}
+
+.conf-modal-header h2 {
+    color: var(--vino);
+    font-size: 21px;
+}
+
+.conf-cerrar {
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.conf-modal-body {
+    padding: 25px;
+}
+
+.conf-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 25px;
+    border-top: 1px solid #E8E5DF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .conf-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .conf-horario {
+        grid-template-columns: 45px 1fr 100px 15px 100px;
+        gap: 8px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .conf-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .conf-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .conf-panel {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .conf-dos-columnas,
+    .conf-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .conf-horario {
+        grid-template-columns: 46px 1fr;
+    }
+
+    .conf-identidad,
+    .conf-respaldo,
+    .conf-panel-header {
+        flex-wrap: wrap;
+    }
+
+}

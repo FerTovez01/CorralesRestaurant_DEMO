@@ -1,0 +1,474 @@
+
+/* =====================================
+   GESTIÓN DE PEDIDOS - COCINA
+   CORRALES RESTAURANT
+===================================== */
+
+.pc-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.pc-encabezado h1 {
+    color: var(--vino);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.pc-encabezado p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* INDICADORES */
+
+.pc-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.pc-indicador {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.pc-indicador i {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.pc-indicador p {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.pc-indicador h2 {
+    font-size: 30px;
+}
+
+.pc-amarillo {
+    color: #946200;
+}
+
+.pc-azul {
+    color: #285C91;
+}
+
+.pc-verde {
+    color: #28743A;
+}
+
+/* PANEL PRINCIPAL */
+
+.pc-panel {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.pc-panel h3 {
+    color: var(--vino);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.pc-descripcion {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FILTROS */
+
+.pc-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.pc-buscador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #DDD;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.pc-buscador i {
+    color: var(--vino);
+}
+
+.pc-buscador input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.pc-filtros select {
+    padding: 12px;
+    border: 1px solid #DDD;
+    border-radius: 9px;
+    background: white;
+}
+
+.pc-filtros .cr-selector {
+    width: auto;
+    min-width: 170px;
+}
+
+/* TARJETAS DE PEDIDOS */
+
+.pc-pedidos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.pc-pedido {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.pc-pedido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+}
+
+.pc-header-confirmado {
+    background: #F4EBDD;
+}
+
+.pc-header-preparando {
+    background: #E4EDF7;
+}
+
+.pc-header-listo {
+    background: #E1F2E5;
+}
+
+.pc-codigo {
+    color: var(--vino);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pc-pedido-body {
+    padding: 20px;
+}
+
+.pc-pedido-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.pc-pedido-info i {
+    color: var(--dorado);
+    margin-right: 5px;
+}
+
+.pc-tiempo {
+    font-weight: 700;
+    color: #946200;
+}
+
+.pc-tiempo-alerta {
+    color: #B3261E;
+}
+
+/* PLATILLOS */
+
+.pc-platillo {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.pc-platillo-fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pc-cantidad {
+    color: var(--vino);
+    font-size: 23px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.pc-platillo-nombre {
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* OBSERVACIONES */
+
+.pc-observacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: #FFF2D6;
+    color: #805900;
+    border-left: 3px solid #C5A059;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.pc-observacion i {
+    margin-top: 3px;
+}
+
+.pc-observacion-general {
+    margin-top: 20px;
+}
+
+/* BOTONES */
+
+.pc-boton,
+.pc-boton-verde,
+.pc-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pc-boton {
+    background: var(--vino);
+    color: white;
+    border: none;
+}
+
+.pc-boton:hover {
+    background: #59140E;
+}
+
+.pc-boton-verde {
+    background: #28743A;
+    color: white;
+    border: none;
+}
+
+.pc-boton-verde:hover {
+    background: #205D2E;
+}
+
+.pc-secundario {
+    background: white;
+    color: var(--vino);
+    border: 1px solid var(--vino);
+}
+
+.pc-secundario:hover {
+    background: var(--crema);
+}
+
+.pc-pedido-footer {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid var(--borde);
+}
+
+.pc-pedido-footer .pc-boton,
+.pc-pedido-footer .pc-boton-verde {
+    flex: 1;
+}
+
+.pc-finalizado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 1;
+    padding: 10px;
+    color: #28743A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* MODAL */
+
+.pc-modal {
+    width: 650px;
+    max-width: 95vw;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: white;
+    overflow-y: auto;
+    box-shadow: 0 15px 60px #0004;
+}
+
+.pc-modal::backdrop {
+    background: rgba(0, 0, 0, .60);
+    backdrop-filter: blur(3px);
+}
+
+.pc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.pc-modal-header h2 {
+    color: var(--vino);
+    font-size: 21px;
+}
+
+.pc-cerrar {
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.pc-modal-body {
+    padding: 25px;
+}
+
+.pc-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid var(--borde);
+}
+
+/* DETALLES */
+
+.pc-detalles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pc-detalle {
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.pc-detalle small {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.pc-detalle strong {
+    color: #333;
+    font-size: 13px;
+}
+
+.pc-subtitulo {
+    color: var(--vino);
+    font-size: 16px;
+    margin: 20px 0 10px;
+}
+
+/* AVISOS */
+
+.pc-aviso {
+    background: var(--crema);
+    border-left: 4px solid var(--dorado);
+    border-radius: 8px;
+    padding: 16px;
+    color: #77613C;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.pc-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.pc-vacio i {
+    display: block;
+    color: var(--dorado);
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1350px) {
+
+    .pc-pedidos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .pc-pedidos,
+    .pc-indicadores,
+    .pc-detalles {
+        grid-template-columns: 1fr;
+    }
+
+    .pc-encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pc-filtros .cr-selector {
+        width: 100%;
+    }
+
+    .pc-panel {
+        padding: 15px;
+    }
+
+}

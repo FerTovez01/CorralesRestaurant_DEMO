@@ -1,0 +1,235 @@
+
+/* ==================================
+   GESTIÓN DE COMPRAS
+================================== */
+
+.compra-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.compra-encabezado h1 {
+    color: var(--vino);
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.compra-encabezado p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.compra-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.compra-tarjeta {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.compra-tarjeta i {
+    background: #F4EBDD;
+    color: var(--vino);
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.compra-tarjeta p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.compra-tarjeta h2 {
+    color: var(--vino);
+    font-size: 26px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.compra-panel {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.compra-panel h3 {
+    margin-bottom: 18px;
+}
+
+.compra-filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.compra-filtros select,
+.compra-filtros input[type="date"] {
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: white;
+    padding: 12px;
+    color: #444;
+}
+
+/* Ventana de registro */
+
+.compra-modal {
+    border: none;
+    border-radius: 14px;
+    width: 650px;
+    max-width: calc(100vw - 30px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    margin: auto;
+    box-shadow: 0 15px 60px #00000030;
+}
+
+.compra-modal::backdrop {
+    background: #00000070;
+}
+
+.compra-total {
+    background: var(--crema);
+    border: 1px solid var(--dorado);
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+}
+
+.compra-total p {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.compra-total h2 {
+    color: var(--vino);
+    font-size: 28px;
+}
+
+.compra-info {
+    background: #F8F5ED;
+    border-left: 4px solid var(--dorado);
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* Comprobante de compra */
+
+.compra-adjunto {
+    border: 2px dashed var(--dorado);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    background: #FDFBF7;
+}
+
+.compra-adjunto i {
+    color: var(--dorado);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.compra-adjunto p {
+    font-size: 13px;
+    color: var(--gris);
+    margin-bottom: 12px;
+}
+
+.compra-adjunto input {
+    width: 100%;
+    font-size: 12px;
+}
+
+.compra-imagen {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 8px;
+}
+
+.compra-error {
+    color: #B91C1C;
+    background: #FCE3E3;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.compra-error:empty {
+    display: none;
+}
+
+/* Detalle de compra */
+
+.compra-detalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.compra-detalle small {
+    display: block;
+    color: var(--gris);
+    margin-bottom: 5px;
+}
+
+.compra-detalle strong {
+    color: #222;
+    font-size: 14px;
+}
+
+.compra-sugerencias {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.compra-sugerencias p {
+    color: var(--gris);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+@media (max-width: 1100px) {
+    .compra-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .compra-indicadores,
+    .compra-detalle {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-panel {
+        padding: 15px;
+    }
+}

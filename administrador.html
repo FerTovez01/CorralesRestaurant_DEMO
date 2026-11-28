@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Corrales Restaurant | Administración</title>
+
+    <!-- Estilos del sistema -->
+    <link rel="stylesheet" href="CSS/administrador.css">
+    <link rel="stylesheet" href="CSS/inventario.css">
+    <link rel="stylesheet" href="CSS/compras.css">
+    <link rel="stylesheet" href="CSS/proveedores.css">
+<link rel="stylesheet" href="CSS/recetas.css">
+<link rel="stylesheet" href="CSS/pedidos.css">
+<link rel="stylesheet" href="CSS/selectores.css">
+<link rel="stylesheet" href="CSS/mermas.css">
+<link rel="stylesheet" href="CSS/empleados.css">
+<link rel="stylesheet" href="CSS/conteos.css">
+<link rel="stylesheet" href="CSS/reportes.css">
+<link rel="stylesheet" href="CSS/configuracion.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+
+<link rel="stylesheet" href="CSS/calendario.css">
+    <!-- Iconos -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <img src="image/corrales.jpeg" alt="Corrales Restaurant">
+            <span>ADMINISTRACIÓN</span>
+        </div>
+
+        <div class="menu-titulo">MENÚ PRINCIPAL</div>
+
+        <nav class="menu">
+
+            <button class="menu-item activo" data-modulo="inicio">
+                <i class="fa-solid fa-house"></i>
+                <span>Inicio</span>
+            </button>
+
+            <button class="menu-item" data-modulo="inventario">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Inventario</span>
+            </button>
+
+            <button class="menu-item" data-modulo="compras">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Compras</span>
+            </button>
+
+            <button class="menu-item" data-modulo="proveedores">
+                <i class="fa-solid fa-truck"></i>
+                <span>Proveedores</span>
+            </button>
+
+            <button class="menu-item" data-modulo="recetas">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Recetas y costos</span>
+            </button>
+
+            <button class="menu-item" data-modulo="pedidos">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Pedidos</span>
+            </button>
+
+            <button class="menu-item" data-modulo="mermas">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Mermas</span>
+            </button>
+
+            <button class="menu-item" data-modulo="conteos">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Conteos de turno</span>
+            </button>
+
+            <button class="menu-item" data-modulo="empleados">
+                <i class="fa-solid fa-users"></i>
+                <span>Empleados</span>
+            </button>
+
+            <button class="menu-item" data-modulo="reportes">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Reportes</span>
+            </button>
+
+            <button class="menu-item" data-modulo="configuracion">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configuración</span>
+            </button>
+
+        </nav>
+
+        <a href="index.html" class="cerrar-sesion">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Cerrar sesión</span>
+        </a>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido" id="contenido">
+
+        <!-- ENCABEZADO -->
+        <header class="header">
+
+            <div class="header-izquierda">
+
+                <button id="toggleSidebar" class="btn-icono"
+                        aria-label="Mostrar u ocultar menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h2 id="tituloPagina">Panel administrativo</h2>
+
+            </div>
+
+            <div class="header-derecha">
+
+                <span id="fechaActual"></span>
+
+             
+<div class="notificaciones-contenedor">
+
+    <!-- CAMPANA -->
+    <button class="btn-icono notificacion"
+            id="btnNotificaciones"
+            aria-label="Notificaciones"
+            aria-expanded="false"
+            aria-controls="panelNotificaciones">
+
+        <i class="fa-regular fa-bell"></i>
+        <span class="contador" id="contadorNotificaciones">3</span>
+
+    </button>
+
+    <!-- PANEL DESPLEGABLE -->
+    <div class="panel-notificaciones" id="panelNotificaciones">
+
+        <div class="notificaciones-header">
+
+            <div>
+                <h3>
+                    <i class="fa-regular fa-bell"></i>
+                    Notificaciones
+                </h3>
+
+                <p id="resumenNotificaciones">
+                    Tienes 3 notificaciones nuevas
+                </p>
+            </div>
+
+            <button class="cerrar-notificaciones"
+                    id="cerrarNotificaciones"
+                    aria-label="Cerrar notificaciones">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="notificaciones-lista">
+
+            <!-- NOTIFICACIÓN 1 -->
+            <div class="notificacion-item no-leida">
+
+                <div class="notificacion-icono">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div class="notificacion-texto">
+                    <strong>Stock bajo: Pollo</strong>
+                    <p>Existencia actual: 5 lb</p>
+                    <small>Hace 5 minutos</small>
+                </div>
+
+                <span class="punto-notificacion"></span>
+
+            </div>
+
+            <!-- NOTIFICACIÓN 2 -->
+            <div class="notificacion-item no-leida">
+
+                <div class="notificacion-icono">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div class="notificacion-texto">
+                    <strong>Stock bajo: Arroz</strong>
+                    <p>Existencia actual: 8 lb</p>
+                    <small>Hace 15 minutos</small>
+                </div>
+
+                <span class="punto-notificacion"></span>
+
+            </div>
+
+            <!-- NOTIFICACIÓN 3 -->
+            <div class="notificacion-item no-leida">
+
+                <div class="notificacion-icono">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div class="notificacion-texto">
+                    <strong>Stock bajo: Aceite</strong>
+                    <p>Existencia actual: 2 unidades</p>
+                    <small>Hace 30 minutos</small>
+                </div>
+
+                <span class="punto-notificacion"></span>
+
+            </div>
+
+        </div>
+
+        <div class="notificaciones-footer">
+
+            <button id="marcarLeidas">
+                <i class="fa-solid fa-check-double"></i>
+                Marcar todas como leídas
+            </button>
+
+            <button id="irInventario">
+                Ver inventario
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+                <div class="perfil">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Administración</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="inicio" class="modulo visible">
+
+            <div class="bienvenida">
+                <h1>Bienvenido, Administrador</h1>
+                <p>Resumen general de Corrales Restaurant</p>
+            </div>
+
+            <!-- INDICADORES -->
+            <div class="indicadores">
+
+                <article class="tarjeta">
+                    <div class="icono-tarjeta">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <p>Ventas del día</p>
+                    <h2>L 8,450.00</h2>
+                    <small>Ventas registradas</small>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono-tarjeta">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <p>Pedidos del día</p>
+                    <h2>42</h2>
+                    <small>Todos los canales</small>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono-tarjeta">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <p>Insumos con stock bajo</p>
+                    <h2>3</h2>
+                    <small>Requieren atención</small>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="icono-tarjeta">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p>Empleados activos</p>
+                    <h2>7</h2>
+                    <small>Personal registrado</small>
+                </article>
+
+            </div>
+
+            <!-- GRÁFICO Y ALERTAS -->
+            <div class="paneles">
+
+                <article class="panel">
+                    <h3>Ventas de la semana</h3>
+                    <p>Resumen de ingresos en lempiras</p>
+
+                    <div class="grafico">
+
+                        <div class="columna">
+                            <span>L 4,200</span>
+                            <div class="barra" style="height:42%"></div>
+                            <small>Lun</small>
+                        </div>
+
+                        <div class="columna">
+                            <span>L 5,800</span>
+                            <div class="barra" style="height:58%"></div>
+                            <small>Mar</small>
+                        </div>
+
+                        <div class="columna">
+                            <span>L 4,800</span>
+                            <div class="barra" style="height:48%"></div>
+                            <small>Mié</small>
+                        </div>
+
+                        <div class="columna">
+                            <span>L 7,000</span>
+                            <div class="barra" style="height:70%"></div>
+                            <small>Jue</small>
+                        </div>
+
+                        <div class="columna">
+                            <span>L 8,450</span>
+                            <div class="barra" style="height:84.5%"></div>
+                            <small>Vie</small>
+                        </div>
+
+                        <div class="columna">
+                            <span>L 9,500</span>
+                            <div class="barra" style="height:95%"></div>
+                            <small>Sáb</small>
+                        </div>
+
+                        <div class="columna">
+                            <span>L 7,200</span>
+                            <div class="barra" style="height:72%"></div>
+                            <small>Dom</small>
+                        </div>
+
+                    </div>
+                </article>
+
+                <article class="panel">
+
+                    <h3>Alertas de inventario</h3>
+                    <p>Insumos en punto de reorden</p>
+
+                    <div class="alerta">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <strong>Pollo</strong>
+                            <small>Existencia: 5 lb</small>
+                        </div>
+                        <span class="estado bajo">Stock bajo</span>
+                    </div>
+
+                    <div class="alerta">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <strong>Arroz</strong>
+                            <small>Existencia: 8 lb</small>
+                        </div>
+                        <span class="estado bajo">Stock bajo</span>
+                    </div>
+
+                    <div class="alerta">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <strong>Aceite</strong>
+                            <small>Existencia: 2 unidades</small>
+                        </div>
+                        <span class="estado bajo">Stock bajo</span>
+                    </div>
+
+                    <button class="btn-vino"
+                            id="verInventario">
+                        Ver inventario
+                    </button>
+
+                </article>
+
+            </div>
+
+            <!-- PEDIDOS RECIENTES -->
+            <article class="panel">
+
+                <h3>Pedidos recientes</h3>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Canal</th>
+                                <th>Modalidad</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>#1025</td>
+                                <td>Catálogo digital</td>
+                                <td>Domicilio</td>
+                                <td>L 450.00</td>
+                                <td><span class="estado entregado">Entregado</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#1026</td>
+                                <td>WhatsApp</td>
+                                <td>Recoger</td>
+                                <td>L 320.00</td>
+                                <td><span class="estado proceso">En cocina</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#1027</td>
+                                <td>Presencial</td>
+                                <td>Local</td>
+                                <td>L 580.00</td>
+                                <td><span class="estado listo">Listo</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#1028</td>
+                                <td>Teléfono</td>
+                                <td>Domicilio</td>
+                                <td>L 280.00</td>
+                                <td><span class="estado recibido">Recibido</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- MÓDULOS DINÁMICOS -->
+        <section id="moduloDinamico" class="modulo"></section>
+
+    </main>
+
+<script src="JS/inventario.js"></script>
+<script src="JS/compras.js"></script>
+<script src="JS/proveedores.js"></script>
+<script src="JS/recetas.js"></script>
+<script src="JS/pedidos-datos.js"></script>
+<script src="JS/pedidos.js"></script>
+<script src="JS/mermas.js"></script>
+<script src="JS/empleados.js"></script>
+<script src="JS/conteos.js"></script>
+
+<!-- Librería de gráficos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<!-- Reportes -->
+<script src="JS/reportes.js"></script>
+
+<!-- Panel administrativo -->
+<script src="JS/administrador.js"></script>
+
+<!-- Selectores personalizados -->
+<script src="JS/selectores.js"></script>
+
+<!-- Calendarios personalizados -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js"></script>
+<script src="JS/calendario.js"></script>
+<script src="JS/configuracion.js"></script>
+</body>
+</html>

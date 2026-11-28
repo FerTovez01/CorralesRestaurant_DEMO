@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <title>Confirmar pedido | Corrales Restaurant</title>
+
+    <link rel="stylesheet" href="CSS/confirmacion.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <img src="image/corrales.jpeg" alt="Logo">
+
+        <strong>CORRALES RESTAURANT</strong>
+
+       <a href="catalogo.html" class="btn-menu">
+    Menú
+</a>
+
+    </header>
+
+    <main class="confirmacion">
+
+        <h1>Confirmar pedido</h1>
+
+        <div class="layout">
+
+            <form id="formPedido" class="panel">
+
+                <h2>Modalidad de entrega</h2>
+
+                <div id="modalidades"
+                    class="modalidades">
+                </div>
+
+                <h2 class="titulo-datos">
+                    Datos del cliente
+                </h2>
+
+                <label for="nombre">
+                    Nombre completo
+                </label>
+
+                <input id="nombre"
+                    placeholder="Ingresa tu nombre"
+                    required
+                    maxlength="100">
+
+                <label for="telefono">
+                    Teléfono
+                </label>
+
+                <input id="telefono"
+                    type="tel"
+                    placeholder="0000-0000"
+                    maxlength="20">
+
+                <div id="local" hidden>
+
+                    <label for="mesa">
+                        Número de mesa
+                    </label>
+
+                    <input id="mesa"
+                        placeholder="Ej. Mesa 05"
+                        maxlength="30">
+
+                </div>
+
+                <div id="domicilio" hidden>
+
+                    <label for="zona">
+                        Zona de entrega
+                    </label>
+
+                    <select id="zona"></select>
+
+                    <label for="direccion">
+                        Dirección
+                    </label>
+
+                    <input id="direccion"
+                        placeholder="Dirección de entrega"
+                        maxlength="200">
+
+                    <label for="referencia">
+                        Referencia
+                    </label>
+
+                    <input id="referencia"
+                        placeholder="Lugar de referencia"
+                        maxlength="200">
+
+                </div>
+
+                <label for="observaciones">
+                    Observaciones generales
+                </label>
+
+                <textarea id="observaciones"
+                    placeholder="Indicaciones adicionales..."
+                    maxlength="300">
+                </textarea>
+
+                <p class="muted">
+
+                    El pago se coordina con Caja.
+                    No se realiza ningún cobro
+                    en esta DEMO.
+
+                </p>
+
+                <button id="enviar" type="submit">
+                    Enviar pedido
+                </button>
+
+                <p id="error"
+                    class="error"
+                    role="alert">
+                </p>
+
+            </form>
+
+            <aside class="panel">
+
+                <h2>Resumen del pedido</h2>
+
+                <div id="resumen"></div>
+
+                <div class="total">
+
+                    Subtotal
+
+                    <span id="subtotal"></span>
+
+                </div>
+
+                <div class="total">
+
+                    Envío
+
+                    <span id="envio"></span>
+
+                </div>
+
+                <div class="total total-final">
+
+                    Total
+
+                    <span id="total"></span>
+
+                </div>
+
+                <a href="carrito.html">
+
+                    ← Editar carrito
+
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        Corrales Restaurant · DEMO académica
+
+    </footer>
+
+    <script src="JS/menu-datos.js"></script>
+
+    <script src="JS/pedidos-datos.js"></script>
+
+    <script src="JS/configuracion.js"></script>
+
+    <script src="JS/cliente-datos.js"></script>
+
+    <script src="JS/confirmacion.js"></script>
+
+</body>
+
+</html>

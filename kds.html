@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>KDS | Corrales Restaurant</title>
+
+    <link rel="icon" href="image/corrales.jpeg" type="image/x-icon">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="CSS/kds.css">
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="kds-header">
+
+        <div class="kds-marca">
+
+            <img src="image/corrales.jpeg"
+                alt="Corrales Restaurant">
+
+            <div>
+
+                <h1>CORRALES RESTAURANT</h1>
+
+                <p>KITCHEN DISPLAY SYSTEM</p>
+
+            </div>
+
+        </div>
+
+        <div class="kds-reloj">
+
+            <h2 id="kdsHora">00:00:00</h2>
+
+            <p id="kdsFecha"></p>
+
+        </div>
+
+        <div class="kds-herramientas">
+
+            <div class="kds-conexion">
+
+                <span class="kds-punto"></span>
+
+                Modo DEMO
+
+            </div>
+
+            <button id="kdsSonido"
+                title="Activar sonido">
+
+                <i class="fa-solid fa-volume-xmark"></i>
+
+            </button>
+
+            <button id="kdsActualizar"
+                title="Actualizar pedidos">
+
+                <i class="fa-solid fa-rotate"></i>
+
+            </button>
+
+            <button id="kdsPantallaCompleta"
+                title="Pantalla completa">
+
+                <i class="fa-solid fa-expand"></i>
+
+            </button>
+
+            <a href="cocina.html"
+                title="Regresar a Cocina">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO -->
+
+    <main class="kds-contenido">
+
+        <!-- INDICADORES -->
+
+        <section class="kds-indicadores">
+
+            <article class="kds-indicador pendiente">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <div>
+
+                    <p>Por preparar</p>
+
+                    <h2 id="kdsPendientes">0</h2>
+
+                </div>
+
+            </article>
+
+            <article class="kds-indicador preparando">
+
+                <i class="fa-solid fa-fire-burner"></i>
+
+                <div>
+
+                    <p>En preparación</p>
+
+                    <h2 id="kdsPreparando">0</h2>
+
+                </div>
+
+            </article>
+
+            <article class="kds-indicador listo">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <div>
+
+                    <p>Listos hoy</p>
+
+                    <h2 id="kdsListos">0</h2>
+
+                </div>
+
+            </article>
+
+            <article class="kds-indicador tiempo">
+
+                <i class="fa-solid fa-stopwatch"></i>
+
+                <div>
+
+                    <p>Tiempo promedio hoy</p>
+
+                    <h2 id="kdsPromedio">0 min</h2>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- FILTROS -->
+
+        <section class="kds-barra">
+
+            <div class="kds-filtros">
+
+                <button class="kds-filtro activo"
+                    data-estado="Todos">
+
+                    Todos
+
+                </button>
+
+                <button class="kds-filtro"
+                    data-estado="Confirmado">
+
+                    Pendientes
+
+                </button>
+
+                <button class="kds-filtro"
+                    data-estado="En cocina">
+
+                    Preparando
+
+                </button>
+
+                <button class="kds-filtro"
+                    data-estado="Listo">
+
+                    Listos
+
+                </button>
+
+            </div>
+
+            <div class="kds-orden">
+
+                <i class="fa-solid fa-arrow-down-wide-short"></i>
+
+                Orden de confirmación
+
+            </div>
+
+        </section>
+
+        <!-- PEDIDOS -->
+
+        <section id="kdsPedidos"
+            class="kds-pedidos">
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="kds-footer">
+
+        <span>
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            Sistema de gestión de Cocina
+
+        </span>
+
+        <span id="kdsUltimaActualizacion">
+
+            Actualizando...
+
+        </span>
+
+        <span>Corrales Restaurant © 2026</span>
+
+    </footer>
+
+    <div id="kdsAviso"
+        class="kds-aviso"
+        role="status">
+
+    </div>
+
+    <!-- LIBRERÍAS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- DATOS COMPARTIDOS -->
+
+    <script src="JS/pedidos-datos.js"></script>
+
+    <!-- KDS -->
+
+    <script src="JS/kds.js"></script>
+
+</body>
+
+</html>

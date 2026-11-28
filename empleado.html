@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Asistencia | Corrales Restaurant</title>
+
+    <link rel="icon" href="image/corrales.jpeg">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="CSS/asistencia.css">
+
+</head>
+
+<body>
+
+    <header class="as-header">
+
+        <div class="as-marca">
+
+            <img src="image/corrales.jpeg"
+                alt="Corrales Restaurant">
+
+            <div>
+
+                <h1>CORRALES RESTAURANT</h1>
+
+                <p>GESTIÓN DEL PERSONAL</p>
+
+            </div>
+
+        </div>
+
+        <a href="index.html" class="as-regresar">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Regresar
+
+        </a>
+
+    </header>
+
+    <main class="as-contenido">
+
+        <section class="as-presentacion">
+
+            <span class="as-etiqueta">
+
+                PORTAL DE EMPLEADOS
+
+            </span>
+
+            <h1>
+
+                Tu jornada comienza aquí.
+
+            </h1>
+
+            <p>
+
+                Registra tu asistencia y consulta
+                el historial de tus jornadas laborales.
+
+            </p>
+
+            <div class="as-reloj">
+
+                <h2 id="asHora">00:00:00</h2>
+
+                <p id="asFecha"></p>
+
+            </div>
+
+            <div class="as-instrucciones">
+
+                <div>
+
+                    <i class="fa-solid fa-key"></i>
+
+                    <span>Ingresa tu PIN personal.</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                    <span>Verifica tu información.</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <span>Registra tu entrada o salida.</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- IDENTIFICACIÓN -->
+
+        <section class="as-tarjeta" id="asIdentificacion">
+
+            <div class="as-icono-principal">
+
+                <i class="fa-solid fa-fingerprint"></i>
+
+            </div>
+
+            <h2>Control de asistencia</h2>
+
+            <p class="as-subtitulo">
+
+                Ingresa tu PIN de cuatro dígitos.
+
+            </p>
+
+            <div class="as-pin">
+
+                <span class="as-digito"></span>
+
+                <span class="as-digito"></span>
+
+                <span class="as-digito"></span>
+
+                <span class="as-digito"></span>
+
+            </div>
+
+            <div class="as-teclado">
+
+                <button data-tecla="1">1</button>
+                <button data-tecla="2">2</button>
+                <button data-tecla="3">3</button>
+
+                <button data-tecla="4">4</button>
+                <button data-tecla="5">5</button>
+                <button data-tecla="6">6</button>
+
+                <button data-tecla="7">7</button>
+                <button data-tecla="8">8</button>
+                <button data-tecla="9">9</button>
+
+                <button data-tecla="C"
+                    class="as-tecla-especial">
+
+                    C
+
+                </button>
+
+                <button data-tecla="0">0</button>
+
+                <button data-tecla="borrar"
+                    class="as-tecla-especial">
+
+                    <i class="fa-solid fa-delete-left"></i>
+
+                </button>
+
+            </div>
+
+            <div id="asError" class="as-error" hidden></div>
+
+            <button class="as-boton"
+                id="asIdentificar">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Identificar empleado
+
+            </button>
+
+            <p class="as-nota">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Acceso mediante PIN de demostración.
+
+            </p>
+
+        </section>
+
+        <!-- PANEL DEL EMPLEADO -->
+
+        <section class="as-tarjeta"
+            id="asPanelEmpleado" hidden>
+
+        </section>
+
+    </main>
+
+    <!-- HISTORIAL -->
+
+    <dialog id="asModalHistorial"
+        class="as-modal">
+
+        <div class="as-modal-header">
+
+            <h2>Mi historial de asistencia</h2>
+
+            <button id="asCerrarHistorial">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div id="asContenidoHistorial"
+            class="as-modal-body">
+
+        </div>
+
+    </dialog>
+
+    <footer class="as-footer">
+
+        <span>Corrales Restaurant © 2026</span>
+
+        <span>
+
+            Sistema de gestión del personal · DEMO
+
+        </span>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="JS/asistencia.js"></script>
+
+</body>
+
+</html>

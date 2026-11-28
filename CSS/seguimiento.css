@@ -1,0 +1,120 @@
+
+@import url("carrito.css");
+
+.seguimiento {
+    max-width: 760px;
+    text-align: center;
+}
+
+.seguimiento .panel {
+    padding: 40px;
+}
+
+.codigo {
+    font-size: 32px;
+    color: var(--vino);
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#mensaje {
+    color: #777777;
+    line-height: 1.7;
+}
+
+.pasos {
+    text-align: left;
+    list-style: none;
+    padding: 0;
+    margin: 35px auto;
+    max-width: 500px;
+}
+
+.pasos li {
+    position: relative;
+    border-left: 3px solid #DDDDDD;
+    padding: 20px 30px;
+    color: #777777;
+    margin-left: 15px;
+}
+
+.pasos li::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 20px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #DDDDDD;
+    border: 2px solid white;
+}
+
+.pasos li.hecho {
+    border-color: var(--dorado);
+    color: var(--vino);
+    font-weight: bold;
+}
+
+.pasos li.hecho::before {
+    background: var(--dorado);
+}
+
+.pasos li.actual {
+    background: #F8F5ED;
+    border-radius: 5px;
+}
+
+.pasos li.actual::before {
+    background: var(--vino);
+    box-shadow: 0 0 0 4px #C5A05930;
+}
+
+.pasos small {
+    display: block;
+    font-weight: normal;
+    margin-top: 6px;
+    color: #777777;
+    font-size: 12px;
+}
+
+.marca {
+    font-size: 42px;
+    color: #387B48;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #E4F1E6;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 25px;
+}
+
+#aviso {
+    color: var(--vino);
+    font-size: 13px;
+}
+
+#detalle {
+    padding: 15px;
+    background: var(--crema);
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 700px) {
+
+    .seguimiento .panel {
+        padding: 20px;
+    }
+
+    .codigo {
+        font-size: 26px;
+    }
+
+    .pasos li {
+        padding: 18px 25px;
+    }
+
+}

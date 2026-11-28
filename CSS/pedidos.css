@@ -1,0 +1,393 @@
+
+/* ==========================================
+   GESTIÓN DE PEDIDOS
+========================================== */
+
+.ped-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.ped-encabezado h1 {
+    color: var(--vino);
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.ped-encabezado p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* Indicadores */
+
+.ped-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.ped-tarjeta {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.ped-tarjeta i {
+    background: #F4EBDD;
+    color: var(--vino);
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.ped-tarjeta p {
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.ped-tarjeta h2 {
+    font-size: 26px;
+    color: var(--vino);
+    margin-top: 10px;
+}
+
+/* Panel */
+
+.ped-panel {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.ped-panel h3 {
+    margin-bottom: 20px;
+}
+
+/* Filtros */
+
+.ped-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ped-filtros select,
+.ped-filtros input[type="date"] {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 12px;
+    outline: none;
+}
+
+.ped-filtros select:focus,
+.ped-filtros input:focus {
+    border-color: var(--dorado);
+}
+
+/* Estados */
+
+.ped-estado {
+    display: inline-block;
+    white-space: nowrap;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ped-recibido {
+    background: #E3EDFC;
+    color: #2455A4;
+}
+
+.ped-confirmado {
+    background: #EDE5FA;
+    color: #6740A4;
+}
+
+.ped-en-cocina {
+    background: #FFF0D8;
+    color: #A66A13;
+}
+
+.ped-listo {
+    background: #E2F3E7;
+    color: #23743B;
+}
+
+.ped-en-reparto {
+    background: #E0EFF2;
+    color: #256B79;
+}
+
+.ped-entregado {
+    background: #E5F4E8;
+    color: #23743B;
+}
+
+.ped-cancelado {
+    background: #FCE8E6;
+    color: #A52A2A;
+}
+
+/* Identificación del pedido */
+
+.ped-codigo {
+    font-weight: 700;
+    color: var(--vino);
+}
+
+.ped-cliente {
+    font-weight: 600;
+}
+
+.ped-secundario {
+    display: block;
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.ped-canal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.ped-canal i {
+    color: var(--vino);
+}
+
+.ped-cobrado {
+    color: #23743B;
+    font-weight: 600;
+}
+
+.ped-no-cobrado {
+    color: #A66A13;
+    font-weight: 600;
+}
+
+.ped-retrasado {
+    background: #FFF8EC;
+}
+
+.ped-retrasado .ped-codigo {
+    color: #A66A13;
+}
+
+/* Ventana modal */
+
+.ped-modal {
+    width: 950px;
+    max-width: calc(100vw - 30px);
+    max-height: 90vh;
+    border: none;
+    border-radius: 15px;
+    padding: 25px;
+    margin: auto;
+    overflow-y: auto;
+    box-shadow: 0 15px 60px #00000030;
+}
+
+.ped-modal::backdrop {
+    background: #00000070;
+}
+
+.ped-detalle {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.ped-detalle small {
+    display: block;
+    color: var(--gris);
+    margin-bottom: 7px;
+}
+
+.ped-detalle strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Resumen del pedido */
+
+.ped-resumen {
+    background: var(--crema);
+    border: 1px solid var(--dorado);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.ped-resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.ped-total {
+    border-top: 1px solid var(--dorado);
+    margin-top: 10px;
+    padding-top: 15px;
+    color: var(--vino);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ped-observaciones {
+    background: #FFF5DE;
+    border-left: 4px solid var(--dorado);
+    border-radius: 7px;
+    padding: 15px;
+    margin: 18px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Historial de estados */
+
+.ped-historial {
+    margin: 20px 0;
+}
+
+.ped-evento {
+    display: flex;
+    gap: 15px;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.ped-evento:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 35px;
+    bottom: 0;
+    width: 2px;
+    background: #E8E5DF;
+}
+
+.ped-evento-icono {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: #F4EBDD;
+    color: var(--vino);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ped-evento h4 {
+    margin: 3px 0 6px;
+}
+
+.ped-evento p {
+    color: var(--gris);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Distribución por canales */
+
+.ped-distribucion {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.ped-canal-fila {
+    margin-bottom: 20px;
+}
+
+.ped-canal-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.ped-barra {
+    background: #F0EDE7;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ped-barra-valor {
+    height: 100%;
+    background: var(--dorado);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+/* Aviso de prototipo */
+
+.ped-aviso {
+    background: var(--crema);
+    border-left: 4px solid var(--dorado);
+    padding: 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+
+    .ped-indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ped-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .ped-detalle {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .ped-indicadores,
+    .ped-detalle {
+        grid-template-columns: 1fr;
+    }
+
+    .ped-modal {
+        padding: 15px;
+    }
+
+    .ped-panel {
+        padding: 15px;
+    }
+
+}

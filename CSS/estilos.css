@@ -1,0 +1,473 @@
+
+:root {
+   --negro: #000000;
+    --dorado: #C5A059;
+    --vino: #761B13;
+    --crema: #F8F5ED;
+    --blanco: #FFFFFF;
+    --gris: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: var(--crema);
+}
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Panel izquierdo */
+
+.panel-logo {
+    width: 45%;
+    background: var(--negro);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.panel-logo img {
+    width: 80%;
+    max-width: 350px;
+    object-fit: contain;
+    margin-bottom: 30px;
+}
+
+.panel-logo h2 {
+    color: var(--dorado);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.panel-logo p {
+    color: #BBBBBB;
+    font-size: 14px;
+}
+
+/* Panel derecho */
+
+.panel-login {
+    width: 55%;
+    background: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.formulario {
+    width: 100%;
+    max-width: 420px;
+}
+
+.subtitulo {
+    color: var(--dorado);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: 38px;
+    color: var(--negro);
+    margin-top: 10px;
+}
+
+.descripcion {
+    color: var(--gris);
+    margin: 10px 0 30px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    height: 48px;
+    padding: 12px;
+    border: 1px solid #DADADA;
+    border-radius: 8px;
+    background: #FAFAFA;
+    font-size: 14px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--dorado);
+}
+
+.campo-password {
+    position: relative;
+}
+
+.campo-password input {
+    padding-right: 85px;
+}
+
+.campo-password button {
+    position: absolute;
+    right: 12px;
+    top: 15px;
+    border: none;
+    background: transparent;
+    color: var(--vino);
+    cursor: pointer;
+}
+
+/* Botones */
+
+.btn-principal {
+    width: 100%;
+    padding: 15px;
+    background: var(--vino);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-principal:hover {
+    background: #54110C;
+}
+
+.btn-secundario {
+    display: block;
+    padding: 12px;
+    border: 1px solid var(--dorado);
+    border-radius: 8px;
+    color: var(--vino);
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-secundario:hover {
+    background: var(--crema);
+}
+
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #DDDDDD;
+}
+
+footer {
+    text-align: center;
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* Diseño adaptable a celulares */
+
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .panel-logo,
+    .panel-login {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .panel-logo img {
+        max-width: 160px;
+        margin-bottom: 15px;
+    }
+
+    .panel-logo h2 {
+        font-size: 19px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+
+/* ==================================
+   SELECTOR PERSONALIZADO DE PERFIL
+================================== */
+
+.selector-perfil {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.perfil-boton {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px;
+    background: #FDFBF7;
+    border: 1px solid #C5A059;
+    border-radius: 8px;
+    color: #761B13;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: left;
+}
+
+.perfil-boton:hover {
+    background: #F8F5ED;
+    border-color: #761B13;
+}
+
+.perfil-boton > i:first-child {
+    color: #C5A059;
+    font-size: 18px;
+}
+
+.perfil-boton span {
+    flex: 1;
+}
+
+.flecha-perfil {
+    font-size: 12px;
+    transition: transform 0.2s;
+}
+
+.perfil-boton.abierto .flecha-perfil {
+    transform: rotate(180deg);
+}
+
+/* Cuadro desplegable */
+
+.perfil-opciones {
+    display: none;
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    width: 100%;
+    padding: 6px;
+    background: #FFFFFF;
+    border: 1px solid #C5A059;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px #00000015;
+    z-index: 1000;
+}
+
+.perfil-opciones.visible {
+    display: block;
+    animation: aparecerPerfil 0.2s ease;
+}
+
+@keyframes aparecerPerfil {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Opciones */
+
+.perfil-opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.perfil-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #F4EBDD;
+    color: #761B13;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.perfil-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.perfil-texto strong {
+    font-size: 14px;
+    color: #761B13;
+}
+
+.perfil-texto small {
+    font-size: 11px;
+    color: #777777;
+}
+
+/* Resaltado color vino */
+
+.perfil-opcion:hover,
+.perfil-opcion.seleccionado {
+    background: #761B13;
+}
+
+.perfil-opcion:hover strong,
+.perfil-opcion.seleccionado strong {
+    color: #FFFFFF;
+}
+
+.perfil-opcion:hover small,
+.perfil-opcion.seleccionado small {
+    color: #F8F5ED;
+}
+
+.perfil-opcion:hover .perfil-icono,
+.perfil-opcion.seleccionado .perfil-icono {
+    background: #FFFFFF20;
+    color: #C5A059;
+}
+
+.perfil-boton:focus-visible,
+.perfil-opcion:focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 2px;
+}
+/* =================================
+   ALERTAS PERSONALIZADAS
+================================= */
+
+.alerta-corrales {
+    border-radius: 20px !important;
+    padding: 30px !important;
+    font-family: inherit !important;
+}
+
+.alerta-titulo {
+    color: #761B13 !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+}
+
+.alerta-texto {
+    color: #777777 !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}
+
+.alerta-boton {
+    background: #761B13 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 13px 45px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.alerta-boton:hover {
+    background: #59140E !important;
+}
+
+.alerta-footer {
+    color: #C5A059 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+}
+
+.acceso-asistencia {
+    margin-top: 25px;
+}
+
+.asistencia-separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.asistencia-separador span {
+    flex: 1;
+    height: 1px;
+    background: #E8E5DF;
+}
+
+.asistencia-separador small {
+    color: #888888;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.boton-acceso-asistencia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    width: 100%;
+    border: 1px solid #C5A059;
+    border-radius: 9px;
+    color: #761B13;
+    background: #F8F5ED;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.boton-acceso-asistencia:hover {
+    background: #F0E5D2;
+}
+
+.boton-acceso-asistencia i:first-child {
+    color: #C5A059;
+    font-size: 21px;
+}
+
+.boton-acceso-asistencia i:last-child {
+    margin-left: auto;
+}

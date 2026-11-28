@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <title>
+        Seguimiento del pedido | Corrales Restaurant
+    </title>
+
+    <link rel="stylesheet" href="CSS/seguimiento.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <img src="image/corrales.jpeg" alt="Logo">
+
+        <strong>CORRALES RESTAURANT</strong>
+
+        <a href="catalogo.html">Menú</a>
+
+    </header>
+
+    <main class="seguimiento">
+
+        <h1>Seguimiento del pedido</h1>
+
+        <section class="panel">
+
+            <div class="marca">✓</div>
+
+            <h2 id="estado">
+
+                Consultando pedido
+
+            </h2>
+
+            <p class="muted">
+
+                Número de pedido
+
+            </p>
+
+            <div id="codigo" class="codigo"></div>
+
+            <p id="mensaje"></p>
+
+            <ol id="pasos" class="pasos"></ol>
+
+            <p id="detalle" class="muted"></p>
+
+            <button id="copiar" class="secundario">
+
+                Copiar enlace
+
+            </button>
+
+            <p id="aviso" role="status"></p>
+
+            <a class="boton" href="catalogo.html">
+
+                Volver al menú
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        Corrales Restaurant · DEMO académica
+
+    </footer>
+
+    <script src="JS/pedidos-datos.js"></script>
+
+    <script src="JS/cliente-datos.js"></script>
+
+    <script src="JS/seguimiento.js"></script>
+
+</body>
+
+</html>

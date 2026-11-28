@@ -1,0 +1,280 @@
+
+:root {
+    --negro: #000000;
+    --vino: #761B13;
+    --dorado: #C5A059;
+    --crema: #F8F5ED;
+    --blanco: #FFFFFF;
+    --borde: #E8E5DF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--crema);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header,
+footer {
+    background: #000000;
+    color: var(--dorado);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+header {
+    border-bottom: 1px solid var(--dorado);
+}
+
+header img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+header strong {
+    letter-spacing: 2px;
+}
+
+header a {
+    margin-left: auto;
+    color: var(--dorado);
+    text-decoration: none;
+    border: 1px solid var(--dorado);
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--vino);
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 20px #00000006;
+}
+
+.linea {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    border-bottom: 1px solid #EEEEEE;
+    padding: 20px 0;
+    flex-wrap: wrap;
+}
+
+.linea:last-child {
+    margin-bottom: 20px;
+}
+
+.linea img {
+    width: 100px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.info {
+    flex: 1;
+    min-width: 150px;
+}
+
+.info strong {
+    color: var(--vino);
+}
+
+.info p {
+    margin: 10px 0;
+}
+
+.info small {
+    color: #777777;
+}
+
+button,
+.boton {
+    display: inline-block;
+    background: var(--vino);
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+button:hover,
+.boton:hover {
+    background: #59140E;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.secundario {
+    background: #F0E5CE;
+    color: var(--vino);
+}
+
+.secundario:hover {
+    background: #E4D4B4;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8CBB5;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px #C5A05920;
+}
+
+label {
+    display: block;
+    margin: 15px 0 6px;
+    color: var(--vino);
+    font-weight: bold;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0;
+    color: var(--vino);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#continuar,
+#enviar {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.error {
+    color: #A02020;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.muted {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--vino);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+footer {
+    justify-content: center;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    header img {
+        width: 45px;
+        height: 45px;
+    }
+
+    header strong {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    header a {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .linea img {
+        width: 80px;
+        height: 75px;
+    }
+
+    .linea button {
+        font-size: 12px;
+        padding: 10px;
+    }
+}

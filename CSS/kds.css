@@ -1,0 +1,790 @@
+
+/* =====================================
+   KITCHEN DISPLAY SYSTEM
+   CORRALES RESTAURANT
+===================================== */
+
+:root {
+
+    --negro: #111111;
+    --panel: #1D1D1D;
+    --tarjeta: #252525;
+    --dorado: #C5A059;
+    --vino: #761B13;
+    --blanco: #FFFFFF;
+    --gris: #A3A3A3;
+    --borde: #383838;
+    --verde: #64C98B;
+    --azul: #80B3FF;
+    --rojo: #F16B6B;
+
+}
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+}
+
+button, a {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+button {
+
+    font-family: inherit;
+    cursor: pointer;
+
+}
+
+/* ENCABEZADO */
+
+.kds-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  background: #000000;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+}
+
+.kds-marca {
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+}
+
+.kds-marca img {
+
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+
+}
+
+.kds-marca h1 {
+
+    color: var(--dorado);
+    font-size: 20px;
+    letter-spacing: 1.5px;
+
+}
+
+.kds-marca p {
+
+    color: var(--gris);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+
+}
+
+/* RELOJ */
+
+.kds-reloj {
+
+    text-align: center;
+
+}
+
+.kds-reloj h2 {
+
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+
+}
+
+.kds-reloj p {
+
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 6px;
+
+}
+
+/* HERRAMIENTAS */
+
+.kds-herramientas {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.kds-herramientas button,
+.kds-herramientas a {
+
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    color: white;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    font-size: 16px;
+    text-decoration: none;
+
+}
+
+.kds-herramientas button:hover,
+.kds-herramientas a:hover {
+
+    color: var(--dorado);
+    border-color: var(--dorado);
+
+}
+
+.kds-conexion {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gris);
+    font-size: 12px;
+    margin-right: 10px;
+
+}
+
+.kds-punto {
+
+    width: 9px;
+    height: 9px;
+    background: var(--verde);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #64C98B66;
+
+}
+
+/* CONTENIDO */
+
+.kds-contenido {
+
+    flex: 1;
+    padding: 25px;
+
+}
+
+/* INDICADORES */
+
+.kds-indicadores {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+
+}
+
+.kds-indicador {
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 23px;
+
+}
+
+.kds-indicador i {
+
+    font-size: 30px;
+
+}
+
+.kds-indicador p {
+
+    font-size: 13px;
+    color: var(--gris);
+    margin-bottom: 8px;
+
+}
+
+.kds-indicador h2 {
+
+    font-size: 32px;
+
+}
+
+.kds-indicador.pendiente {
+
+    border-left: 4px solid var(--dorado);
+    color: var(--dorado);
+
+}
+
+.kds-indicador.preparando {
+
+    border-left: 4px solid var(--azul);
+    color: var(--azul);
+
+}
+
+.kds-indicador.listo {
+
+    border-left: 4px solid var(--verde);
+    color: var(--verde);
+
+}
+
+.kds-indicador.tiempo {
+
+    border-left: 4px solid #AAA;
+    color: #DDD;
+
+}
+
+/* FILTROS */
+
+.kds-barra {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+
+}
+
+.kds-filtros {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+}
+
+.kds-filtro {
+
+    padding: 12px 22px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    color: var(--gris);
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+.kds-filtro:hover {
+
+    color: var(--dorado);
+
+}
+
+.kds-filtro.activo {
+
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: #111;
+
+}
+
+.kds-orden {
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--gris);
+    font-size: 12px;
+
+}
+
+/* TARJETAS DE PEDIDOS */
+
+.kds-pedidos {
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+
+}
+
+.kds-pedido {
+
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+
+}
+
+.kds-pedido-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    color: #111;
+
+}
+
+.kds-pedido.pendiente .kds-pedido-header {
+
+    background: var(--dorado);
+
+}
+
+.kds-pedido.preparando .kds-pedido-header {
+
+    background: var(--azul);
+
+}
+
+.kds-pedido.listo .kds-pedido-header {
+
+    background: var(--verde);
+
+}
+
+.kds-pedido-header h2 {
+
+    font-size: 20px;
+
+}
+
+.kds-temporizador {
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 17px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* PEDIDOS DEMORADOS */
+
+.kds-pedido.demora {
+
+    border-color: var(--rojo);
+    box-shadow: 0 0 12px #F16B6B25;
+
+}
+
+.kds-pedido.demora .kds-pedido-header {
+
+    background: var(--rojo);
+
+}
+
+/* INFORMACIÓN */
+
+.kds-pedido-body {
+
+    padding: 18px;
+
+}
+
+.kds-pedido-info {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: var(--gris);
+    font-size: 12px;
+    margin-bottom: 16px;
+
+}
+
+.kds-modalidad {
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--dorado);
+    font-weight: bold;
+
+}
+
+.kds-separador {
+
+    border: none;
+    border-top: 1px solid var(--borde);
+    margin: 15px 0;
+
+}
+
+/* PLATILLOS */
+
+.kds-platos {
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 100px;
+
+}
+
+.kds-plato {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+}
+
+.kds-cantidad {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 38px;
+    height: 38px;
+    padding: 6px;
+    background: #383838;
+    color: var(--dorado);
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: bold;
+
+}
+
+.kds-plato-info {
+
+    flex: 1;
+    overflow-wrap: anywhere;
+
+}
+
+.kds-plato-info h3 {
+
+    font-size: 17px;
+    line-height: 1.5;
+
+}
+
+/* OBSERVACIONES */
+
+.kds-observacion {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #473B22;
+    color: #F3CE83;
+    padding: 12px;
+    border-left: 3px solid var(--dorado);
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+
+}
+
+.kds-observacion i {
+
+    margin-top: 3px;
+
+}
+
+/* BOTONES DE PEDIDOS */
+
+.kds-accion {
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 17px 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 20px;
+
+}
+
+.kds-accion.iniciar {
+
+    background: var(--vino);
+
+}
+
+.kds-accion.iniciar:hover {
+
+    background: #92251B;
+
+}
+
+.kds-accion.terminar {
+
+    background: #28743A;
+
+}
+
+.kds-accion.terminar:hover {
+
+    background: #348F49;
+
+}
+
+.kds-pedido-listo {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #193C29;
+    color: var(--verde);
+    border-radius: 8px;
+    padding: 17px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+
+}
+
+/* ESTADO VACÍO */
+
+.kds-vacio {
+
+    grid-column: 1 / -1;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+    color: var(--gris);
+
+}
+
+.kds-vacio i {
+
+    color: var(--dorado);
+    font-size: 65px;
+
+}
+
+.kds-vacio h2 {
+
+    color: #DDD;
+    font-size: 25px;
+
+}
+
+.kds-vacio p {
+
+    font-size: 14px;
+    line-height: 1.6;
+
+}
+
+/* NOTIFICACIÓN */
+
+.kds-aviso {
+
+    display: none;
+    position: fixed;
+    bottom: 65px;
+    right: 25px;
+    max-width: calc(100vw - 50px);
+    background: #222;
+    border: 1px solid var(--dorado);
+    border-left: 5px solid var(--dorado);
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+    font-size: 14px;
+    z-index: 500;
+    box-shadow: 0 10px 30px #0008;
+
+}
+
+.kds-aviso.visible {
+
+    display: block;
+
+}
+
+/* PIE DE PÁGINA */
+
+.kds-footer {
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 25px;
+    background: #080808;
+    border-top: 1px solid var(--borde);
+    color: var(--gris);
+    font-size: 11px;
+
+}
+
+/* SWEETALERT */
+
+.swal2-popup {
+
+    border: 1px solid var(--borde);
+
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+
+    width: 7px;
+    height: 7px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #111;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #655333;
+    border-radius: 10px;
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1400px) {
+
+    .kds-pedidos {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .kds-header {
+
+        flex-wrap: wrap;
+
+    }
+
+    .kds-indicadores {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .kds-pedidos {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .kds-contenido {
+
+        padding: 15px;
+
+    }
+
+    .kds-header {
+
+        position: relative;
+        padding: 15px;
+
+    }
+
+    .kds-marca h1 {
+
+        font-size: 15px;
+
+    }
+
+    .kds-marca img {
+
+        width: 55px;
+        height: 55px;
+
+    }
+
+    .kds-reloj h2 {
+
+        font-size: 25px;
+
+    }
+
+    .kds-indicador {
+
+        padding: 15px;
+        gap: 12px;
+
+    }
+
+    .kds-indicador h2 {
+
+        font-size: 24px;
+
+    }
+
+    .kds-indicador i {
+
+        font-size: 23px;
+
+    }
+
+    .kds-barra {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+    }
+
+    .kds-pedidos {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .kds-filtro {
+
+        padding: 10px 14px;
+
+    }
+
+}

@@ -1,0 +1,478 @@
+
+/* =====================================
+   NUEVO PEDIDO - CAJA
+   CORRALES RESTAURANT
+===================================== */
+
+.np-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.np-encabezado h1 {
+    color: var(--vino);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.np-encabezado p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.np-distribucion {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.np-panel {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.np-panel h3 {
+    color: var(--vino);
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.np-panel h3 i {
+    margin-right: 8px;
+    color: var(--dorado);
+}
+
+/* FORMULARIOS */
+
+.np-dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.np-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.np-campo label {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.np-campo input,
+.np-campo select,
+.np-campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDD;
+    border-radius: 9px;
+    background: white;
+    color: #333;
+    font: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.np-campo input:focus,
+.np-campo textarea:focus {
+    outline: none;
+    border-color: var(--dorado);
+}
+
+.np-campo textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.np-oculto {
+    display: none !important;
+}
+
+/* BUSCADOR */
+
+.np-filtros {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.np-buscador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #DDD;
+    border-radius: 9px;
+    padding: 12px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.np-buscador i {
+    color: var(--vino);
+}
+
+.np-buscador input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.np-filtros .cr-selector {
+    width: 180px;
+}
+
+/* MENÚ DE PLATILLOS */
+
+.np-productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.np-producto {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .2s;
+}
+
+.np-producto:hover {
+    border-color: var(--dorado);
+    box-shadow: 0 5px 15px #00000008;
+}
+
+.np-producto-imagen {
+    height: 115px;
+    background: #F4EBDD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dorado);
+    font-size: 38px;
+    overflow: hidden;
+}
+
+.np-producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.np-producto-info {
+    padding: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.np-producto-info h4 {
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.np-categoria {
+    color: #888;
+    font-size: 11px;
+}
+
+.np-producto-descripcion {
+    color: #777;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.np-precio {
+    color: var(--vino);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.np-agregar {
+    width: 100%;
+    background: var(--vino);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.np-agregar:hover {
+    background: #59140E;
+}
+
+.np-agregar:disabled {
+    background: #CCC;
+    cursor: not-allowed;
+}
+
+.np-no-disponible {
+    opacity: .65;
+}
+
+/* CARRITO */
+
+.np-carrito-panel {
+    position: sticky;
+    top: 100px;
+}
+
+.np-carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.np-carrito-header h3 {
+    margin: 0;
+}
+
+.np-contador {
+    background: #F4EBDD;
+    color: var(--vino);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+}
+
+.np-carrito-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.np-carrito-fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.np-carrito-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.np-carrito-info strong {
+    color: #333;
+    font-size: 13px;
+}
+
+.np-carrito-info small {
+    display: block;
+    color: #888;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.np-cantidad-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.np-cantidad-control button {
+    width: 28px;
+    height: 28px;
+    background: #F4EBDD;
+    color: var(--vino);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.np-cantidad-control button:hover {
+    background: var(--vino);
+    color: white;
+}
+
+.np-cantidad-control span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.np-eliminar {
+    border: none;
+    background: transparent;
+    color: #A42620;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.np-observacion-item {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #E5E5E5;
+    border-radius: 7px;
+    font-size: 11px;
+    box-sizing: border-box;
+}
+
+/* TOTALES */
+
+.np-totales {
+    background: #F8F5ED;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.np-total-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.np-total-final {
+    border-top: 1px solid #D9CCB5;
+    padding-top: 17px;
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--vino);
+}
+
+/* BOTONES */
+
+.np-registrar {
+    width: 100%;
+    border: none;
+    background: var(--vino);
+    color: white;
+    padding: 15px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.np-registrar:hover {
+    background: #59140E;
+}
+
+.np-registrar:disabled {
+    background: #BBB;
+    cursor: not-allowed;
+}
+
+.np-limpiar {
+    width: 100%;
+    border: 1px solid var(--vino);
+    background: white;
+    color: var(--vino);
+    padding: 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+/* MENSAJES */
+
+.np-vacio {
+    grid-column: 1 / -1;
+    padding: 35px 15px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+.np-vacio i {
+    display: block;
+    font-size: 35px;
+    color: var(--dorado);
+    margin-bottom: 15px;
+}
+
+.np-error {
+    display: none;
+    background: #FCE8E6;
+    color: #A42620;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.np-error.visible {
+    display: block;
+}
+
+.np-aviso {
+    background: #F8F5ED;
+    color: #77613C;
+    border-left: 4px solid var(--dorado);
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1350px) {
+
+    .np-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 1050px) {
+
+    .np-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+    .np-carrito-panel {
+        position: static;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .np-dos-columnas,
+    .np-productos {
+        grid-template-columns: 1fr;
+    }
+
+    .np-encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .np-filtros .cr-selector {
+        width: 100%;
+    }
+
+    .np-panel {
+        padding: 15px;
+    }
+
+}
