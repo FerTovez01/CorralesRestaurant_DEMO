@@ -5,6 +5,11 @@
 
 (() => {
 
+    // Evitar inicializaciones duplicadas.
+    if (window.CRSelectoresInicializados) return;
+
+    window.CRSelectoresInicializados = true;
+
     const registro = new WeakMap();
 
     const iconos = {
@@ -195,14 +200,16 @@
 
     function crearSelectorCR(select) {
 
-        if (
-            registro.has(select) ||
-            select.multiple ||
-            select.size > 1 ||
-            select.hasAttribute("data-no-personalizar")
-        ) {
-            return;
-        }
+    if (
+        registro.has(select) ||
+        select.classList.contains("cr-select-original") ||
+        select.closest(".cr-selector") ||
+        select.multiple ||
+        select.size > 1 ||
+        select.hasAttribute("data-no-personalizar")
+    ) {
+        return;
+    }
 
         const contenedor = document.createElement("div");
 
