@@ -755,8 +755,7 @@ function renderizarMenuNuevoPedido() {
 
                 <br><br>
 
-                Verifica las recetas registradas
-                desde Administración.
+                Verifica que el menú digital esté cargado correctamente.
 
             </div>
 
@@ -986,17 +985,6 @@ function renderizarCarritoNuevoPedido() {
     ).textContent = `${cantidad} productos`;
 
 
-if (telefono && !telefonoClienteValido(telefono)) {
-
-    mostrarErrorNuevoPedido(
-
-        "Ingresa un teléfono válido de Honduras."
-
-    );
-
-    return;
-
-}
 
     if (!carritoNuevoPedido.length) {
 
@@ -1282,6 +1270,11 @@ async function guardarNuevoPedidoCaja(event) {
     const telefono = valorCampoNuevoPedido(
         "npTelefono"
     );
+
+    if (telefono && !telefonoClienteValido(telefono)) {
+        mostrarErrorNuevoPedido("Ingresa un teléfono válido de Honduras.");
+        return;
+    }
 
     const mesa = valorCampoNuevoPedido(
         "npMesa"
