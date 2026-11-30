@@ -230,5 +230,18 @@
         width: 100%;
         flex: 1 1 100%;
     }
+   /* Evitar que el selector original aparezca duplicado */
+
+.cr-selector > select.cr-select-original {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
 
 }
